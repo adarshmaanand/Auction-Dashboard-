@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bangalore Auction Tracker</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1a1d21;--mut:#6b7280;--bd:#e5e7eb;--ac:#2563eb;--good:#15803d;--warn:#b45309}
+@media(prefers-color-scheme:dark){:root{--bg:#111316;--card:#1b1e23;--tx:#eceef1;--mut:#9aa1ab;--bd:#2a2e35;--ac:#60a5fa;--good:#4ade80;--warn:#fbbf24}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,sans-serif;background:var(--bg);color:var(--tx);padding:12px;max-width:1100px;margin:auto}
+h1{font-size:20px;margin:6px 0}.sub{color:var(--mut);font-size:13px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+select,input,button{font:inherit;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx)}
+button{background:var(--ac);color:#fff;border:0;cursor:pointer}
+.banner{background:#fef3c7;color:#78350f;padding:8px 10px;border-radius:8px;font-size:13px;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}
+.top{display:flex;justify-content:space-between;gap:8px}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--bd);color:var(--mut)}
+.disc{font-weight:700;color:var(--good)}.disc.neg{color:var(--warn)}
+.row{display:flex;justify-content:space-between;font-size:13px;margin-top:6px}.row span:first-child{color:var(--mut)}
+a{color:var(--ac)}.nm{font-size:16px}.ttl{color:var(--mut);font-size:13px}.mapbtn{background:none;color:var(--ac);padding:0;text-decoration:underline}iframe{width:100%;height:200px;border:0;border-radius:8px;margin-top:8px}.empty{padding:30px;text-align:center;color:var(--mut)}
+</style>
+</head>
+<body>
+<h1>Bangalore Auction Tracker</h1>
+<div class="sub">Apartments &amp; villas · bank/e-auction listings · personal tracking</div>
+<div id="banner"></div>
+<div class="bar">
+  <select id="type"><option value="">Apartment + Villa</option><option>Apartment</option><option>Villa</option></select>
+  <select id="src"><option value="">All sources</option></select>
+  <select id="khata"><option value="">Any khata</option><option>A Khata</option><option>B Khata</option><option>E-Khata</option></select>
+  <select id="sort">
+    <option value="listed">Latest listed</option>
+    <option value="disc">Highest discount</option>
+    <option value="auction">Auction date (soonest)</option>
+    <option value="price">Lowest reserve price</option>
+  </select>
+  <input id="q" placeholder="Search area / name">
+  <button id="refresh">Refresh</button>
+</div>
+<div class="sub" id="meta"></div>
+<div class="grid" id="list"></div>
+
+<script>
+/* ---------- DATA ----------
+   On refresh the page loads ./data.json (written by your scraper / GitHub Action).
+   Each item: {id,source,name,title,type,area,address,lat,lng,sqft,age_years,khata,
+   reserve_price,market_value,listed_on:"YYYY-MM-DD",auction_date:"YYYY-MM-DD",url}
+   name=property/project name, khata e.g. "A Khata"/"B Khata"/"E-Khata", lat/lng optional (else address is used for map)
+   market_value = estimate from NoBroker/MagicBricks locality rate x sqft.
+*/
+const DAY=864e5, today0=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const iso=n=>new Date(today0().getTime()+n*DAY).toISOString().slice(0,10);
+// SAMPLE (illustrative only, NOT real listings) – used when data.json is missing
+const SAMPLE=[
+ {id:"s1",source:"AuctionDunia",name:"Sample Heights",title:"3BHK Apartment",type:"Apartment",area:"Whitefield",address:"Whitefield, Bengaluru",age_years:8,khata:"A Khata",sqft:1450,reserve_price:8700000,market_value:11600000,listed_on:iso(-1),auction_date:iso(12),url:"#"},
+ {id:"s2",source:"Hecta",name:"Sample Greens Villas",title:"4BHK Villa",type:"Villa",area:"Sarjapur",address:"Sarjapur Road, Bengaluru",age_years:5,khata:"B Khata",sqft:2600,reserve_price:19500000,market_value:26000000,listed_on:iso(-2),auction_date:iso(20),url:"#"},
+ {id:"s3",source:"AuctionDunia",name:"Sample Residency",title:"2BHK Apartment",type:"Apartment",area:"Electronic City",address:"Electronic City Phase 1, Bengaluru",age_years:12,khata:"E-Khata",sqft:1050,reserve_price:4200000,market_value:5600000,listed_on:iso(-5),auction_date:iso(7),url:"#"},
+ {id:"s4",source:"Hecta",name:"Sample Meadows",title:"3BHK Villa",type:"Villa",area:"Devanahalli",address:"Devanahalli, Bengaluru",age_years:3,khata:"A Khata",sqft:2100,reserve_price:11800000,market_value:14300000,listed_on:iso(-8),auction_date:iso(3),url:"#"},
+ {id:"s5",source:"AuctionDunia",name:"Sample Towers",title:"2BHK Apartment",type:"Apartment",area:"Hebbal",address:"Hebbal, Bengaluru",age_years:10,khata:"A Khata",sqft:1200,reserve_price:7600000,market_value:9800000,listed_on:iso(-3),auction_date:iso(-2),url:"#"}
+];
+let DATA=[],usingSample=false;
+const $=id=>document.getElementById(id);
+const inr=n=>n>=1e7?"₹"+(n/1e7).toFixed(2)+" Cr":"₹"+(n/1e5).toFixed(1)+" L";
+
+async function load(){
+  $("meta").textContent="Loading…";
+  try{
+    const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});
+    if(!r.ok)throw 0;
+    const j=await r.json();
+    DATA=Array.isArray(j)?j:j.items;usingSample=false;
+    $("banner").innerHTML=j.updated_at?`<div class="sub">Data updated: ${j.updated_at}</div>`:"";
+  }catch(e){
+    DATA=SAMPLE;usingSample=true;
+    $("banner").innerHTML='<div class="banner">Showing SAMPLE data (no data.json found). These are not real listings. Add a data.json from your scraper and click Refresh.</div>';
+  }
+  const srcs=[...new Set(DATA.map(d=>d.source))];
+  const cur=$("src").value;
+  $("src").innerHTML='<option value="">All sources</option>'+srcs.map(s=>`<option ${s===cur?"selected":""}>${s}</option>`).join("");
+  render();
+}
+function render(){
+  const t=today0().getTime(),q=$("q").value.toLowerCase(),ty=$("type").value,sr=$("src").value;
+  let L=DATA.filter(d=>/^(apartment|villa)$/i.test(d.type)
+    &&new Date(d.auction_date).getTime()>=t               // hide expired
+    &&(!ty||d.type.toLowerCase()===ty.toLowerCase())
+    &&(!sr||d.source===sr)
+    &&(!$("khata").value||(d.khata||"").toLowerCase()===$("khata").value.toLowerCase())
+    &&(!q||((d.name||"")+" "+d.title+" "+d.area+" "+(d.address||"")).toLowerCase().includes(q)))
+   .map(d=>({...d,disc:d.market_value?(d.market_value-d.reserve_price)/d.market_value*100:null}));
+  const s=$("sort").value;
+  L.sort((a,b)=>s==="disc"?(b.disc??-1)-(a.disc??-1):s==="auction"?a.auction_date.localeCompare(b.auction_date):s==="price"?a.reserve_price-b.reserve_price:b.listed_on.localeCompare(a.listed_on));
+  $("meta").textContent=L.length+" active listings · "+new Date().toLocaleTimeString();
+  $("list").innerHTML=L.length?"":'<div class="empty">No active listings match.</div>';
+  L.forEach(d=>{
+    const c=document.createElement("div");c.className="card";
+    const days=Math.round((new Date(d.auction_date)-t)/DAY);
+    const ppsf=d.sqft?Math.round(d.reserve_price/d.sqft):null;
+    const mpsf=d.sqft&&d.market_value?Math.round(d.market_value/d.sqft):null;
+    c.innerHTML=`<div class="top"><b class="nm"></b><span class="tag"></span></div><div class="ttl"></div>
+    <div class="row"><span>Reserve price</span><b>${inr(d.reserve_price)}</b></div>
+    <div class="row"><span>Market value (est.)</span><span>${d.market_value?inr(d.market_value):"—"}</span></div>
+    <div class="row"><span>Below market</span><span class="disc ${d.disc!=null&&d.disc<0?"neg":""}">${d.disc!=null?d.disc.toFixed(1)+"%":"—"}</span></div>
+    <div class="row"><span>₹/sqft (auction · market)</span><span>${ppsf?ppsf.toLocaleString("en-IN"):"—"} · ${mpsf?mpsf.toLocaleString("en-IN"):"—"}</span></div>
+    <div class="row"><span>Area</span><span class="ar"></span></div>
+    <div class="row"><span>Property age</span><span>${d.age_years!=null?d.age_years+" yrs":"—"}</span></div>
+    <div class="row"><span>Khata</span><span class="kh"></span></div>
+    <div class="row"><span>Auction</span><span>${d.auction_date} (${days===0?"today":days+"d left"})</span></div>
+    <div class="row"><span>Listed</span><span>${d.listed_on}</span></div>
+    <div class="row"><button class="mapbtn">Show map</button><a target="_blank" rel="noopener">View on <i></i> →</a></div><div class="mp"></div>`;
+    c.querySelector(".nm").textContent=d.name||d.title;
+    c.querySelector(".ttl").textContent=(d.name?d.title+" · ":"")+(d.address||"");
+    c.querySelector(".kh").textContent=d.khata||"—";
+    const mq=(d.lat!=null&&d.lng!=null)?d.lat+","+d.lng:[d.name,d.address||d.area,"Bengaluru"].filter(Boolean).join(", ");
+    c.querySelector(".mapbtn").onclick=function(){const m=c.querySelector(".mp");
+      if(m.firstChild){m.innerHTML="";this.textContent="Show map";return}
+      const f=document.createElement("iframe");f.loading="lazy";f.src="https://maps.google.com/maps?q="+encodeURIComponent(mq)+"&z=15&output=embed";
+      m.appendChild(f);this.textContent="Hide map"};
+    c.querySelector(".tag").textContent=d.type;
+    c.querySelector(".ar").textContent=d.area+(d.sqft?" · "+d.sqft+" sqft":"");
+    c.querySelector("i").textContent=d.source;
+    const a=c.querySelector("a");a.href=/^https?:/.test(d.url)?d.url:"#";
+    $("list").appendChild(c);
+  });
+}
+["type","src","sort","khata"].forEach(i=>$(i).onchange=render);
+$("q").oninput=render;
+$("refresh").onclick=load;
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+#!/usr/bin/env python3
+"""
+Bangalore auction tracker scraper.
+Reads sources.json + rates.json, writes ../data.json (used by index.html).
+
+  python scraper/scrape.py                  # scrape all enabled sources
+  python scraper/scrape.py --inspect URL    # save rendered HTML to scraper/debug.html
+For personal tracking only. Respect each site's terms and robots.txt; keep request rate low.
+"""
+import argparse, hashlib, json, re, sys, time
+from datetime import date, datetime, timezone
+from pathlib import Path
+from urllib.parse import urljoin
+
+import requests
+from bs4 import BeautifulSoup
+
+HERE = Path(__file__).parent
+ROOT = HERE.parent
+OUT = ROOT / "data.json"
+UA = "Mozilla/5.0 (personal auction tracker)"
+
+# ---------- fetching ----------
+def fetch(url, js):
+    if js:
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            pg = b.new_page(user_agent=UA)
+            pg.goto(url, wait_until="networkidle", timeout=60000)
+            html = pg.content()
+            b.close()
+            return html
+    r = requests.get(url, headers={"User-Agent": UA}, timeout=30)
+    r.raise_for_status()
+    return r.text
+
+# ---------- parsing helpers ----------
+def parse_price(t):
+    if not t: return None
+    t = t.replace(",", "").replace("₹", " ").replace("Rs.", " ").replace("Rs", " ")
+    m = re.search(r"([\d.]+)\s*(cr|crore|lakh|lac|l\b|k\b)?", t, re.I)
+    if not m: return None
+    try: v = float(m.group(1))
+    except ValueError: return None
+    u = (m.group(2) or "").lower()
+    if u in ("cr", "crore"): v *= 1e7
+    elif u in ("lakh", "lac", "l"): v *= 1e5
+    elif u == "k": v *= 1e3
+    return int(v)
+
+DATE_FMTS = ["%d %B %Y", "%d %b %Y", "%d-%m-%Y", "%d/%m/%Y", "%Y-%m-%d", "%d.%m.%Y", "%B %d, %Y", "%b %d, %Y"]
+def parse_date(t):
+    if not t: return None
+    t = re.sub(r"(\d)(st|nd|rd|th)", r"\1", t.strip(), flags=re.I)
+    m = re.search(r"\d{1,2}[\s\-/.][A-Za-z]{3,9}[\s\-/.,]*\d{4}|\d{1,2}[-/.]\d{1,2}[-/.]\d{4}|\d{4}-\d{2}-\d{2}|[A-Za-z]{3,9}\s+\d{1,2},\s*\d{4}", t)
+    s = m.group(0) if m else t
+    for f in DATE_FMTS:
+        try: return datetime.strptime(s, f).date().isoformat()
+        except ValueError: pass
+    return None
+
+def detect_type(text):
+    t = text.lower()
+    if re.search(r"\bvilla|row house|independent house|duplex|bungalow", t): return "Villa"
+    if re.search(r"\bapartment|\bflat\b|\bbhk\b|\bunit\b|residential flat", t): return "Apartment"
+    return None  # skip land, commercial, etc.
+
+def detect_khata(text):
+    t = text.lower()
+    if re.search(r"e[-\s]?kh?ata", t): return "E-Khata"
+    m = re.search(r"\b([ab])[-\s]?kh?ata", t)
+    if m: return m.group(1).upper() + " Khata"
+    if re.search(r"kh?ata", t): return "Khata (type not stated)"
+    return None
+
+def detect_age(text):
+    m = re.search(r"(\d{1,2})\s*(?:\+\s*)?(?:years?|yrs?)\s*(?:old|age)?", text, re.I)
+    if m and re.search(r"old|age|built", text, re.I): return int(m.group(1))
+    m = re.search(r"(?:built|constructed|year of construction)[^\d]{0,20}((?:19|20)\d{2})", text, re.I)
+    if m: return max(0, date.today().year - int(m.group(1)))
+    return None
+
+def detect_sqft(text):
+    m = re.search(r"([\d,]{3,6}(?:\.\d+)?)\s*(?:sq\.?\s*ft|sqft|sft|square feet)", text, re.I)
+    return int(float(m.group(1).replace(",", ""))) if m else None
+
+def is_bangalore(text):
+    return bool(re.search(r"bangalore|bengaluru|bengalore", text, re.I))
+
+# ---------- market value ----------
+def load_rates():
+    return json.loads((HERE / "rates.json").read_text())
+
+def match_area(text, rates):
+    low = text.lower()
+    for name in sorted(rates["localities"], key=len, reverse=True):
+        if name.lower() in low: return name
+    return None
+
+def market_value(area, typ, sqft, rates):
+    if not sqft: return None
+    r = (rates["localities"].get(area) or rates["default"]).get(typ) or rates["default"][typ]
+    return int(sqft * r)
+
+
+# ---------- JSON sniffing (for JavaScript sites) ----------
+def sniff(url, scrolls=6):
+    """Open page in a real browser, capture every JSON response the page loads."""
+    from playwright.sync_api import sync_playwright
+    caught = []
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        pg = b.new_page(user_agent=UA)
+        def on_resp(r):
+            try:
+                if "json" in (r.headers.get("content-type") or "") and r.status == 200:
+                    caught.append({"url": r.url, "data": r.json()})
+            except Exception: pass
+        pg.on("response", on_resp)
+        pg.goto(url, wait_until="networkidle", timeout=60000)
+        for _ in range(scrolls):            # trigger lazy loading
+            pg.mouse.wheel(0, 4000); pg.wait_for_timeout(1200)
+        b.close()
+    return caught
+
+def find_lists(node, out):
+    if isinstance(node, list):
+        if len(node) >= 2 and all(isinstance(x, dict) for x in node): out.append(node)
+        for x in node: find_lists(x, out)
+    elif isinstance(node, dict):
+        for v in node.values(): find_lists(v, out)
+
+def flat(d, pre=""):
+    r = {}
+    for k, v in d.items():
+        key = (pre + k).lower()
+        if isinstance(v, dict): r.update(flat(v, key + "."))
+        elif not isinstance(v, list): r[key] = v
+    return r
+
+def pick(f, pattern, want=None):
+    for k, v in f.items():
+        if re.search(pattern, k) and v not in (None, "", 0):
+            if want == "num" and not isinstance(v, (int, float)) and parse_price(str(v)) is None: continue
+            return v
+    return None
+
+def items_from_json(caught, src, rates):
+    items = []
+    for c in caught:
+        lists = []; find_lists(c["data"], lists)
+        for L in lists:
+            for raw in L:
+                f = flat(raw)
+                blob = json.dumps(raw, ensure_ascii=False)
+                typ = detect_type(blob)
+                if not typ or not is_bangalore(blob + " " + src.get("default_city", "")): continue
+                pr = pick(f, r"reserve|price|amount", "num")
+                price = int(pr) if isinstance(pr, (int, float)) else parse_price(str(pr)) if pr else None
+                if not price: continue
+                auc = parse_date(str(pick(f, r"auction.*(date|time)|bid.*(date|time)|end.?(date|time)|date") or ""))
+                title = str(pick(f, r"^(.*\.)?(property_?name|name|title)$") or "")[:80]
+                addr = str(pick(f, r"address|locality|location|area") or "")
+                slug = pick(f, r"slug|^(.*\.)?(url|link)$") or pick(f, r"(^|\.)id$")
+                tpl = src.get("link_template")
+                link = (tpl.format(slug=slug) if tpl and slug else str(slug) if str(slug).startswith("http") else src["url"])
+                sq = pick(f, r"sq_?ft|sqft|built.?up|super.?built|carpet|size|area_?sq")
+                sqft = int(float(sq)) if isinstance(sq, (int, float)) and sq > 100 else detect_sqft(blob)
+                area = match_area(blob, rates)
+                items.append({
+                    "id": hashlib.md5((link + title + str(price)).encode()).hexdigest()[:12],
+                    "source": src["name"], "name": title or typ, "title": typ, "type": typ,
+                    "area": area or "Bengaluru", "address": addr or title, "lat": pick(f, r"^(.*\.)?lat"), "lng": pick(f, r"^(.*\.)?(lng|lon)"),
+                    "sqft": sqft, "age_years": detect_age(blob), "khata": detect_khata(blob),
+                    "reserve_price": price, "market_value": market_value(area, typ, sqft, rates),
+                    "auction_date": auc, "url": link})
+    return items
+
+def write_debug(caught):
+    d = ROOT / "debug"; d.mkdir(exist_ok=True)
+    summ = []
+    for c in caught:
+        lists = []; find_lists(c["data"], lists)
+        summ.append({"url": c["url"][:200], "lists": [{"count": len(L), "keys": list(L[0].keys())[:40], "sample": L[0]} for L in lists[:3]]})
+    (d / "captured.json").write_text(json.dumps(summ, indent=1, ensure_ascii=False, default=str)[:200000])
+
+# ---------- scraping ----------
+def sel_text(el, css):
+    if not css or css.startswith("REPLACE"): return ""
+    n = el.select_one(css)
+    return n.get_text(" ", strip=True) if n else ""
+
+def scrape_source(src, rates):
+    if src.get("mode") == "json_sniff":
+        caught = sniff(src["url"])
+        print(f"  captured {len(caught)} JSON responses")
+        write_debug(caught)
+        return items_from_json(caught, src, rates)
+    urls = [src["url"]]
+    if src.get("pages"):
+        urls = [src["pages"].format(page=i) for i in range(1, src.get("max_pages", 3) + 1)]
+    items = []
+    for u in urls:
+        try: html = fetch(u, src.get("js", False))
+        except Exception as e:
+            print(f"  ! {u}: {e}", file=sys.stderr); break
+        soup = BeautifulSoup(html, "lxml")
+        cards = soup.select(src["item"])
+        print(f"  {u} -> {len(cards)} cards")
+        if not cards: break
+        for c in cards:
+            f = src["fields"]
+            raw = c.get_text(" ", strip=True)
+            title = sel_text(c, f.get("title")) or raw[:80]
+            addr = sel_text(c, f.get("address"))
+            a = c.select_one(f["link"]) if f.get("link") and not f["link"].startswith("REPLACE") else c.find("a")
+            link = urljoin(u, a["href"]) if a and a.get("href") else u
+            blob = f"{title} {addr} {raw}"
+            typ = detect_type(blob)
+            if not typ or not is_bangalore(blob + " " + src.get("default_city", "")): continue
+            price = parse_price(sel_text(c, f.get("price")))
+            if not price: continue
+            auc = parse_date(sel_text(c, f.get("auction_date")))
+            sqft = detect_sqft(blob)
+            area = match_area(blob, rates)
+            items.append({
+                "id": hashlib.md5(link.encode()).hexdigest()[:12],
+                "source": src["name"],
+                "name": title[:80],
+                "title": f"{typ}",
+                "type": typ,
+                "area": area or "Bengaluru",
+                "address": addr or title,
+                "lat": None, "lng": None,
+                "sqft": sqft,
+                "age_years": detect_age(blob),
+                "khata": detect_khata(blob),
+                "reserve_price": price,
+                "market_value": market_value(area, typ, sqft, rates),
+                "auction_date": auc,
+                "url": link,
+            })
+        time.sleep(2)  # be polite
+    return items
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--inspect", help="save rendered HTML of this URL to scraper/debug.html")
+    a = ap.parse_args()
+    if a.inspect:
+        (HERE / "debug.html").write_text(fetch(a.inspect, True), encoding="utf-8")
+        print("Saved scraper/debug.html - open it and find the CSS selectors."); return
+
+    rates = load_rates()
+    cfg = json.loads((HERE / "sources.json").read_text())
+    prev = {}
+    if OUT.exists():
+        try: prev = {i["id"]: i for i in json.loads(OUT.read_text()).get("items", [])}
+        except Exception: pass
+
+    today = date.today().isoformat()
+    found = []
+    for s in cfg["sources"]:
+        if not s.get("enabled"): continue
+        print(f"Scraping {s['name']}")
+        try: found += scrape_source(s, rates)
+        except Exception as e: print(f"  ! failed: {e}", file=sys.stderr)
+
+    # keep first-seen date as 'listed_on' so "latest" sorting works; drop expired
+    out = {}
+    for i in found:
+        i["listed_on"] = prev.get(i["id"], {}).get("listed_on", today)
+        if i["auction_date"] and i["auction_date"] < today: continue
+        if not i["auction_date"]: continue
+        out[i["id"]] = i
+    if not found and prev:
+        print("Nothing scraped; keeping previous data.json untouched."); return
+    OUT.write_text(json.dumps({"updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+                               "items": sorted(out.values(), key=lambda x: x["listed_on"], reverse=True)},
+                              indent=1, ensure_ascii=False))
+    print(f"Wrote {len(out)} listings to {OUT}")
+
+if __name__ == "__main__":
+    main()
