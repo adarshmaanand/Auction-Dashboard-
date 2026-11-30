@@ -1,0 +1,21 @@
+{
+  "_help": "mode json_sniff opens the page in a browser and reads the JSON the site itself loads (no CSS selectors needed). After a run, see debug/captured.json to learn what the sites return.",
+  "sources": [
+    {
+      "name": "AuctionDunia",
+      "enabled": true,
+      "mode": "json_sniff",
+      "url": "https://auctiondunia.com/bank-auction-properties",
+      "default_city": "",
+      "link_template": "https://auctiondunia.com/bank-auction-properties/{slug}"
+    },
+    {
+      "name": "Hecta",
+      "enabled": true,
+      "mode": "json_sniff",
+      "url": "https://hecta.co/",
+      "default_city": "",
+      "link_template": "https://hecta.co/property/{slug}/"
+    }
+  ]
+}

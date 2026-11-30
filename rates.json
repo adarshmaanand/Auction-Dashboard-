@@ -1,0 +1,23 @@
+{
+  "_help": "Market rate in Rs per sqft by locality. THESE ARE PLACEHOLDER ESTIMATES. Replace with current rates from NoBroker/MagicBricks locality pages. Matching is by locality name found in the listing text; 'default' is used otherwise.",
+  "default": {"Apartment": 7000, "Villa": 9000},
+  "localities": {
+    "Whitefield":      {"Apartment": 8000,  "Villa": 11000},
+    "Sarjapur":        {"Apartment": 7000,  "Villa": 9500},
+    "Electronic City": {"Apartment": 5500,  "Villa": 8000},
+    "Hebbal":          {"Apartment": 9000,  "Villa": 13000},
+    "HSR Layout":      {"Apartment": 10500, "Villa": 15000},
+    "BTM Layout":      {"Apartment": 9000,  "Villa": 13000},
+    "Devanahalli":     {"Apartment": 5500,  "Villa": 7500},
+    "Yelahanka":       {"Apartment": 7000,  "Villa": 9500},
+    "Marathahalli":    {"Apartment": 8500,  "Villa": 12000},
+    "Bellandur":       {"Apartment": 9000,  "Villa": 12500},
+    "Kanakapura":      {"Apartment": 5500,  "Villa": 7500},
+    "Jayanagar":       {"Apartment": 13000, "Villa": 20000},
+    "JP Nagar":        {"Apartment": 9500,  "Villa": 14000},
+    "Indiranagar":     {"Apartment": 15000, "Villa": 25000},
+    "Hennur":          {"Apartment": 7500,  "Villa": 10000},
+    "KR Puram":        {"Apartment": 6500,  "Villa": 9000},
+    "Bannerghatta":    {"Apartment": 6500,  "Villa": 9000}
+  }
+}
