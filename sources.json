@@ -1,6 +1,16 @@
 {
-  "_help": "mode json_sniff opens the page in a browser and reads the JSON the site itself loads (no CSS selectors needed). After a run, see debug/captured.json to learn what the sites return.",
+  "_help": "mode json_sniff opens the page in a browser and reads the JSON the site itself loads. mode api calls a JSON address directly (put {page} in api_url for paging). After a run, see debug/captured_<name>.json and the Actions log to learn what each site returns. default_city is added to every record, so set it to Bengaluru only for sources already filtered to Bangalore.",
   "sources": [
+    {
+      "name": "Hecta API (Bangalore)",
+      "enabled": true,
+      "mode": "api",
+      "api_url": "https://api.hecta.co/api/propertyList1?query=bangalore&pageSize=100&page={page}",
+      "max_pages": 3,
+      "url": "https://hecta.co/",
+      "default_city": "Bengaluru",
+      "link_template": "https://hecta.co/property/{slug}/"
+    },
     {
       "name": "AuctionDunia",
       "enabled": true,
@@ -10,8 +20,8 @@
       "link_template": "https://auctiondunia.com/bank-auction-properties/{slug}"
     },
     {
-      "name": "Hecta",
-      "enabled": true,
+      "name": "Hecta (page)",
+      "enabled": false,
       "mode": "json_sniff",
       "url": "https://hecta.co/",
       "default_city": "",
