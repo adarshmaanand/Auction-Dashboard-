@@ -8,6 +8,6 @@
 {"name": "Install dependencies", "run": "pip install -r requirements.txt && playwright install --with-deps chromium"},
 {"name": "Run scraper", "run": "python scrape.py"},
 {"name": "Show what changed", "if": "always()", "run": "git status --short && ls -la"},
-{"name": "Commit changes", "if": "always()", "run": "git config user.name \"tracker-bot\" && git config user.email \"adarshma.anand@gmail.com\" && git add -A -- . ':!__pycache__' && (git diff --cached --quiet && echo 'Nothing changed' || (git commit -m \"Update listings\" && git pull --rebase --autostash && git push))"}
+{"name": "Commit changes", "if": "always()", "run": "git config user.name \"tracker-bot\" && git config user.email \"adarshma.anand@gmail.com\" && git add -A && (git diff --cached --quiet && echo 'Nothing changed' || (git commit -m \"Update listings\" && git pull --rebase --autostash && git push))"}
 ]}}
 }
