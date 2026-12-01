@@ -1,9 +1,5 @@
 [
  {
-  "url": "https://auctiondunia.com/api/v1/utils/distinct-values?table=properties&column=state",
-  "lists": []
- },
- {
   "url": "https://auctiondunia.com/api/v1/utils/type-counts",
   "lists": [
    {
@@ -23,6 +19,10 @@
  },
  {
   "url": "https://auctiondunia.com/api/v1/utils/distinct-values?table=properties&column=city",
+  "lists": []
+ },
+ {
+  "url": "https://auctiondunia.com/api/v1/utils/distinct-values?table=properties&column=state",
   "lists": []
  },
  {
