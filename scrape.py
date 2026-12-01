@@ -16,7 +16,7 @@ import requests
 from bs4 import BeautifulSoup
 
 HERE = Path(__file__).parent
-ROOT = HERE.parent
+ROOT = HERE if (HERE / "index.html").exists() else HERE.parent
 OUT = ROOT / "data.json"
 UA = "Mozilla/5.0 (personal auction tracker)"
 
