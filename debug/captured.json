@@ -1,0 +1,453 @@
+[
+ {
+  "url": "https://hecta-website-adgegcbjamawataj.z03.azurefd.net/popular_categories.json",
+  "lists": []
+ },
+ {
+  "url": "https://api.hecta.co/api/pdp-services",
+  "lists": [
+   {
+    "count": 9,
+    "keys": [
+     "key",
+     "kind",
+     "order",
+     "plan_id",
+     "slug",
+     "title",
+     "description",
+     "cta",
+     "price",
+     "price_structure",
+     "min_price",
+     "max_price",
+     "agreement_required"
+    ],
+    "sample": {
+     "key": "auction-notice",
+     "kind": "notice",
+     "order": 1,
+     "plan_id": 4,
+     "slug": "auction-notice",
+     "title": "Sale Notice",
+     "description": "Access the official sale notice for a specific property. This plan provides you with verified details as released by the seller institution.",
+     "cta": null,
+     "price": 21,
+     "price_structure": null,
+     "min_price": null,
+     "max_price": null,
+     "agreement_required": false
+    }
+   }
+  ]
+ },
+ {
+  "url": "https://hecta.blob.core.windows.net/hecta-website/top_cities.json",
+  "lists": []
+ },
+ {
+  "url": "https://api.hecta.co/api/plans",
+  "lists": [
+   {
+    "count": 13,
+    "keys": [
+     "id",
+     "title",
+     "description",
+     "plan_image",
+     "exclusions",
+     "slug",
+     "additional_notes",
+     "services_included",
+     "card_order",
+     "tagline",
+     "card_features",
+     "price",
+     "price_structure",
+     "min_price",
+     "created_at",
+     "updated_at",
+     "created_by",
+     "updated_by",
+     "popular",
+     "status",
+     "visible",
+     "payment_link",
+     "agreement_required",
+     "meta_title",
+     "meta_description",
+     "meta_keywords",
+     "pdp",
+     "card_points",
+     "home_order",
+     "services"
+    ],
+    "sample": {
+     "id": 0,
+     "title": "Free Plan",
+     "description": "Below listed services are provided based on accessible information and best-effort basis.",
+     "plan_image": "https://hecta-images-bmamgcfwdkg3fphj.z03.azurefd.net/Plans-Illustrations/Free%20Plan_Transaction%20Support%20Services_Illustration%201.png/format=webp",
+     "exclusions": null,
+     "slug": "free-plan",
+     "additional_notes": "",
+     "services_included": [
+      25,
+      2,
+      4,
+      5,
+      26
+     ],
+     "card_order": 1,
+     "tagline": "7 Service(s) Included",
+     "card_features": [
+      "Understand the Buying Process",
+      "Arrange Property Visit",
+      "Assist in Reviewing Property Papers at Seller Branch"
+     ],
+     "price": 0,
+     "price_structure": null,
+     "min_price": null,
+     "created_at": null,
+     "updated_at": null,
+     "created_by": 1249,
+     "updated_by": 1249,
+     "popular": false,
+     "status": 1,
+     "visible": 1,
+     "payment_link": false,
+     "agreement_required": false,
+     "meta_title": "Free Support Plan for Bank Auction Buyers | Hecta",
+     "meta_description": "Get started with Hecta’s Free Plan for property auctions. Learn the process, arrange visits, and get help with documentation—all at zero cost.",
+     "meta_keywords": "free bank auction support, property auction help, bid form assistance, Hecta free plan, auction documentation help",
+     "pdp": null,
+     "card_points": [
+      "Explore Hecta website or app for relevant properties",
+      "Login to access pictures, videos where available"
+     ],
+     "home_order": 1,
+     "services": [
+      {
+       "id": 25,
+       "title": "Understanding the Buying Process",
+       "description": "We provide a clear, step-by-step overview of how the bank auction process works — from property listing to registration — to help you make informed decisions..",
+       "disclaimer": [
+        "This guidance is intended for informational purposes only. Final procedures may vary depending on the seller institution and auction terms."
+       ],
+       "inclusions": [
+        "Personalized explanation of the auction buying workflow.",
+        "Key milestone breakdown (EMD, bid form, inspection, online bidding, registration)",
+        "Buyer do’s and don’ts.",
+        "Auction timelines and institutional protocols"
+       ],
+       "exclusions": [
+        "Legal consultation or document validation",
+        "Financial advice or investment recommendations"
+       ]
+      },
+      {
+       "id": 2,
+       "title": "Schedule Paper Verification at Seller Branch",
+       "description": "Guidance on arranging a visit to the seller bank to verify original property documents before participating in the auction.",
+       "disclaimer": [
+        "The availability of documents for verification is subject to the seller bank’s internal policies."
+       ],
+       "inclusions": [
+        "Assistance in scheduling an appointment with the seller bank"
+       ],
+       "exclusions": [
+        "Direct verification or authentication of documents on behalf of the buyer"
+       ]
+      },
+      {
+       "id": 4,
+       "title": "Assist in Completing the Bid Form",
+       "description": "Our team helps you understand and fill out the official bid form required to participate in a property auction, ensuring that the form is completed accurately and in compliance with the auction notice.",
+       "disclaimer": [
+        "Final responsibility for bid form accuracy lies with the buyer. Hecta’s assistance is advisory and does not replace legal or institutional validation.."
+       ],
+       "inclusions": [
+        "Guidance on each required field in the form.",
+        "Clarification on supporting documents needed.",
+        "Review for completeness and errors.",
+        "Submission instructions (if applicable)"
+       ],
+       "exclusions": [
+        "Guarantee of bid acceptance by the seller institution."
+       ]
+      },
+      {
+       "id": 5,
+       "title": "Pick EMD (Demand Draft (DD)) for Submission",
+       "description": "Help in understanding the process for submitting the Earnest Money Deposit (EMD) via Demand Draft (DD) or online transfer and submission of the same along with the Bid Form.",
+       "disclaimer": [
+        "Submission methods and deadlines are determined by the seller bank."
+       ],
+       "inclusions": [
+        "Guidance on preparing the DD or online EMD payment and submission of the same along with the Bid Form"
+       ],
+       "exclusions": []
+      },
+      {
+       "id": 26,
+       "title": "Share Encumbrances Mentioned in Auction Notice",
+       "description": "We extract and share the list of known encumbrances as mentioned in the official auction notice to help you understand the property’s legal standing..",
+       "disclaimer": [
+        "Encumbrance data is limited to what is disclosed in the auction notice by the seller institution. Buyers are advised to conduct further due diligence if needed."
+       ],
+       "inclusions": [
+        "Identification of encumbrances as stated in the auction notice.",
+        "Clarification on how such encumbrances may impact the purchase."
+       ],
+       "exclusions": [
+        "Verification of encumbrances not disclosed in the notice.",
+        "CERSAI checks or independent legal title search.",
+        "Ground verification or document retrieval."
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "count": 5,
+    "keys": [
+     "id",
+     "title",
+     "description",
+     "disclaimer",
+     "inclusions",
+     "exclusions"
+    ],
+    "sample": {
+     "id": 25,
+     "title": "Understanding the Buying Process",
+     "description": "We provide a clear, step-by-step overview of how the bank auction process works — from property listing to registration — to help you make informed decisions..",
+     "disclaimer": [
+      "This guidance is intended for informational purposes only. Final procedures may vary depending on the seller institution and auction terms."
+     ],
+     "inclusions": [
+      "Personalized explanation of the auction buying workflow.",
+      "Key milestone breakdown (EMD, bid form, inspection, online bidding, registration)",
+      "Buyer do’s and don’ts.",
+      "Auction timelines and institutional protocols"
+     ],
+     "exclusions": [
+      "Legal consultation or document validation",
+      "Financial advice or investment recommendations"
+     ]
+    }
+   },
+   {
+    "count": 14,
+    "keys": [
+     "id",
+     "title",
+     "description",
+     "disclaimer",
+     "inclusions",
+     "exclusions"
+    ],
+    "sample": {
+     "id": 27,
+     "title": "Auction Notice",
+     "description": "Provision of the official auction notice for a specific property, containing essential auction information issued by the seller institution.",
+     "disclaimer": [
+      "The auction notice is provided as issued by the seller institution without alterations.",
+      "Hecta is not responsible for any inaccuracies or updates to the auction terms after initial publication."
+     ],
+     "inclusions": [
+      "Access to the official auction notice PDF or document.",
+      "Details such as property description, reserve price, EMD amount, application date and auction date",
+      "Highlighting critical clauses related to possession, encumbrances, and EMD payment terms."
+     ],
+     "exclusions": [
+      "Legal validation or interpretation of the notice content.",
+      "Real-time updates to auction terms unless shared by the institution."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "url": "https://api.hecta.co/api/v2/community?region=central",
+  "lists": []
+ },
+ {
+  "url": "https://api.hecta.co/api/v2/community?region=west",
+  "lists": [
+   {
+    "count": 9,
+    "keys": [
+     "name",
+     "members",
+     "community_image",
+     "groups",
+     "url",
+     "region"
+    ],
+    "sample": {
+     "name": "Hecta Gujarat Community",
+     "members": 432,
+     "community_image": "https://storage.googleapis.com/periskope-images/d1b16d66-c87b-4c52-953c-d400d6cb4a15%2F120363302746707471%40g.us.jpg?timestamp=1769507245859",
+     "groups": [
+      "Hecta Surat",
+      "Hecta Rajkot",
+      "Hecta Ahmedabad",
+      "Hecta Vadodara",
+      "Rest of Gujarat"
+     ],
+     "url": "https://chat.whatsapp.com/LOGAKdUccv25LYLrS83nRq",
+     "region": "West"
+    }
+   }
+  ]
+ },
+ {
+  "url": "https://api.hecta.co/api/v2/community?search=&region=north",
+  "lists": [
+   {
+    "count": 10,
+    "keys": [
+     "name",
+     "members",
+     "community_image",
+     "groups",
+     "url",
+     "region"
+    ],
+    "sample": {
+     "name": "Hecta Punjab Community",
+     "members": 195,
+     "community_image": "https://storage.googleapis.com/periskope-images/d1b16d66-c87b-4c52-953c-d400d6cb4a15%2F120363301720926952%40g.us.jpg?timestamp=1775201667208",
+     "groups": [
+      "Hecta Ludhiana",
+      "Hecta Jalandhar",
+      "Hecta Amritsar",
+      "Rest of Punjab"
+     ],
+     "url": "https://chat.whatsapp.com/DaxLcUYlDxzF96KwrSBTJr",
+     "region": "North"
+    }
+   }
+  ]
+ },
+ {
+  "url": "https://api.hecta.co/api/v2/community?region=south",
+  "lists": [
+   {
+    "count": 10,
+    "keys": [
+     "name",
+     "members",
+     "community_image",
+     "groups",
+     "url",
+     "region"
+    ],
+    "sample": {
+     "name": "Hecta Telangana Community",
+     "members": 373,
+     "community_image": "https://storage.googleapis.com/periskope-images/d1b16d66-c87b-4c52-953c-d400d6cb4a15%2F120363305297059982%40g.us.jpg?timestamp=1774350467940",
+     "groups": [
+      "Hecta Hyderabad",
+      "Rest of Telangana"
+     ],
+     "url": "https://chat.whatsapp.com/J8z7aUjqIR8DNSxBwKi6WZ",
+     "region": "South"
+    }
+   }
+  ]
+ },
+ {
+  "url": "https://api.hecta.co/api/v2/community?region=north",
+  "lists": [
+   {
+    "count": 10,
+    "keys": [
+     "name",
+     "members",
+     "community_image",
+     "groups",
+     "url",
+     "region"
+    ],
+    "sample": {
+     "name": "Hecta Punjab Community",
+     "members": 195,
+     "community_image": "https://storage.googleapis.com/periskope-images/d1b16d66-c87b-4c52-953c-d400d6cb4a15%2F120363301720926952%40g.us.jpg?timestamp=1775201667208",
+     "groups": [
+      "Hecta Ludhiana",
+      "Hecta Jalandhar",
+      "Hecta Amritsar",
+      "Rest of Punjab"
+     ],
+     "url": "https://chat.whatsapp.com/DaxLcUYlDxzF96KwrSBTJr",
+     "region": "North"
+    }
+   }
+  ]
+ },
+ {
+  "url": "https://api.hecta.co/api/v2/community?region=east",
+  "lists": []
+ },
+ {
+  "url": "https://api.hecta.co/api/propertyType",
+  "lists": [
+   {
+    "count": 34,
+    "keys": [
+     "id",
+     "name",
+     "created_at",
+     "updated_at"
+    ],
+    "sample": {
+     "id": 1,
+     "name": "Residential Flat",
+     "created_at": "2023-09-26T17:30:00.000Z",
+     "updated_at": "2023-09-26T17:30:00.000Z"
+    }
+   }
+  ]
+ },
+ {
+  "url": "https://api.hecta.co/api/propertyList1?pageSize=1",
+  "lists": []
+ },
+ {
+  "url": "https://api.hecta.co/api/website-paths",
+  "lists": [
+   {
+    "count": 3385,
+    "keys": [
+     "id",
+     "path",
+     "seo_description",
+     "seo_keywords",
+     "seo_title",
+     "seo_image",
+     "filters",
+     "status",
+     "created_at",
+     "updated_at"
+    ],
+    "sample": {
+     "id": 3020,
+     "path": "nagpur",
+     "seo_description": "Browse Nagpur bank auction properties. Buy affordable residential flats, villas, and commercial real estate through verified bank auction sale listings.",
+     "seo_keywords": "buy auction properties Nagpur, bank auction Nagpur, Nagpur property sale, residential auction Nagpur, Nagpur real estate auctions",
+     "seo_title": "Nagpur Bank Auction Properties for Sale – Buy Residential & Commercial",
+     "seo_image": "",
+     "filters": "query=nagpur",
+     "status": 1,
+     "created_at": "2026-08-07T12:14:09.000Z",
+     "updated_at": null
+    }
+   }
+  ]
+ },
+ {
+  "url": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261118&st=env&sjk=4374265465535243",
+  "lists": []
+ }
+]
