@@ -1,0 +1,132 @@
+[
+ {
+  "url": "https://api.hecta.co/api/website-paths",
+  "lists": [
+   {
+    "count": 3385,
+    "keys": [
+     "id",
+     "path",
+     "seo_description",
+     "seo_keywords",
+     "seo_title",
+     "seo_image",
+     "filters",
+     "status",
+     "created_at",
+     "updated_at"
+    ],
+    "sample": {
+     "id": 3020,
+     "path": "nagpur",
+     "seo_description": "Browse Nagpur bank auction properties. Buy affordable residential flats, villas, and commercial real estate through verified bank auction sale listings.",
+     "seo_keywords": "buy auction properties Nagpur, bank auction Nagpur, Nagpur property sale, residential auction Nagpur, Nagpur real estate auctions",
+     "seo_title": "Nagpur Bank Auction Properties for Sale – Buy Residential & Commercial",
+     "seo_image": "",
+     "filters": "query=nagpur",
+     "status": 1,
+     "created_at": "2026-08-07T12:14:09.000Z",
+     "updated_at": null
+    }
+   }
+  ]
+ },
+ {
+  "url": "https://api.hecta.co/api/propertyList1?sortBy=closing_soon&type=published",
+  "lists": [
+   {
+    "count": 150,
+    "keys": [
+     "uid",
+     "bank",
+     "city",
+     "city_phonetic",
+     "date",
+     "slug",
+     "type",
+     "stage",
+     "state",
+     "state_phonetic",
+     "title",
+     "title_partial",
+     "status",
+     "address",
+     "address_partial",
+     "address_phonetic",
+     "prop_id",
+     "borrower",
+     "borrower_phonetic",
+     "borrower_detokenized",
+     "latitude",
+     "priority",
+     "trending",
+     "longitude",
+     "categories",
+     "categories_phonetic",
+     "created_at",
+     "created_by",
+     "updated_at",
+     "modified_by",
+     "property_tags",
+     "reserve_price",
+     "property_image",
+     "application_date",
+     "possession_status",
+     "property_location",
+     "id",
+     "_version_",
+     "score"
+    ],
+    "sample": {
+     "uid": "P53878",
+     "bank": "Yes Bank Limited",
+     "city": "Junagadh",
+     "city_phonetic": "Junagadh",
+     "date": "2026-12-09T11:00:00Z",
+     "slug": "factory-in-raja-fresh-food-products-junagadh",
+     "type": "Prop",
+     "stage": 1,
+     "state": "Gujarat",
+     "state_phonetic": "Gujarat",
+     "title": "Factory in Raja Fresh Food Products, Joshipura, Junagadh",
+     "title_partial": "Factory in Raja Fresh Food Products, Joshipura, Junagadh",
+     "status": 1,
+     "address": "Plot No 3 , Rs No. 51/1, Joshipura, Junagadh",
+     "address_partial": "Plot No 3 , Rs No. 51/1, Joshipura, Junagadh",
+     "address_phonetic": "Plot No 3 , Rs No. 51/1, Joshipura, Junagadh",
+     "prop_id": "53878",
+     "borrower": "Raja Fresh Food Products",
+     "borrower_phonetic": "Raja Fresh Food Products",
+     "borrower_detokenized": "Raja Fresh Food Products",
+     "latitude": 21.5222203,
+     "priority": "P1",
+     "trending": 0,
+     "longitude": 70.4579436,
+     "categories": "Industrial Plant/Factory/Shed",
+     "categories_phonetic": "Industrial Plant/Factory/Shed",
+     "created_at": "2025-08-22T03:41:44Z",
+     "created_by": "1428",
+     "updated_at": "2026-11-20T18:06:05Z",
+     "modified_by": "1428",
+     "property_tags": "Factory Land in Raja Fresh Food Products Junagadh, Junagadh",
+     "reserve_price": 7100000,
+     "property_image": "https://hecta.blob.core.windows.net/hecta-website/property/53878/1755856640470_Industrial Plant.jpg",
+     "application_date": "2026-12-07T00:00:00Z",
+     "possession_status": "Physical",
+     "property_location": "21.5222203,70.4579436",
+     "id": "132701",
+     "_version_": 1882623614473207800,
+     "score": 2
+    }
+   }
+  ]
+ },
+ {
+  "url": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261118&st=env&sjk=4811573607546064",
+  "lists": []
+ },
+ {
+  "url": "https://maps.googleapis.com/maps/api/mapsjs/gen_204?csp_test=true",
+  "lists": []
+ }
+]
