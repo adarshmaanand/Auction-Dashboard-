@@ -188,6 +188,11 @@ def fetch_api(src):
             break
         data = r.json()
         caught.append({"url": u, "data": data})
+        page_lists = []
+        find_lists(data, page_lists)
+        if not page_lists:
+            print("  no record list in this response; stopping paging")
+            break
         if isinstance(data, dict):
             print(f"  top-level keys: {list(data.keys())[:15]}")
         time.sleep(1.5)
@@ -225,6 +230,25 @@ def pick(f, pattern, want=None):
     return None
 
 
+def pick_first(f, patterns, exclude=None, want=None):
+    """Try each pattern in order; skip keys matching `exclude` (e.g. createdAt, emdAmount)."""
+    for pat in patterns:
+        for k, v in f.items():
+            if exclude and re.search(exclude, k):
+                continue
+            if re.search(pat, k) and v not in (None, "", 0):
+                if want == "num" and not isinstance(v, (int, float)) and parse_price(str(v)) is None:
+                    continue
+                return v
+    return None
+
+
+PRICE_PATTERNS = [r"reserve", r"(^|\.)(base_?)?price", r"price|amount"]
+PRICE_EXCLUDE = r"emd|earnest|deposit|increment|created|updated|deleted|market|per_?sq"
+DATE_PATTERNS = [r"auction.*(date|time|on)", r"e_?auction", r"bid.*(date|time)", r"(end|clos).*(date|time)", r"date"]
+DATE_EXCLUDE = r"created|updated|deleted|inspection|emd|start|possession|publish"
+
+
 def items_from_json(caught, src, rates, stats):
     items = []
     for c in caught:
@@ -242,12 +266,12 @@ def items_from_json(caught, src, rates, stats):
                 if not is_bangalore(blob + " " + src.get("default_city", "")):
                     stats["dropped: not Bangalore"] += 1
                     continue
-                pr = pick(f, r"reserve|price|amount", "num")
+                pr = pick_first(f, PRICE_PATTERNS, PRICE_EXCLUDE, "num")
                 price = int(pr) if isinstance(pr, (int, float)) else parse_price(str(pr)) if pr else None
                 if not price:
                     stats["dropped: no price field"] += 1
                     continue
-                auc = parse_date(str(pick(f, r"auction.*(date|time)|bid.*(date|time)|end.?(date|time)|date") or ""))
+                auc = parse_date(str(pick_first(f, DATE_PATTERNS, DATE_EXCLUDE) or ""))
                 title = str(pick(f, r"^(.*\.)?(property_?name|name|title)$") or "")[:80]
                 addr = str(pick(f, r"address|locality|location|area") or "")
                 slug = pick(f, r"slug|^(.*\.)?(url|link)$") or pick(f, r"(^|\.)id$")
