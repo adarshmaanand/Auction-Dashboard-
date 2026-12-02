@@ -1,9 +1,5 @@
 [
  {
-  "url": "https://auctiondunia.com/api/v1/utils/distinct-values?table=properties&column=state",
-  "lists": []
- },
- {
   "url": "https://auctiondunia.com/api/v1/utils/type-counts",
   "lists": [
    {
@@ -16,10 +12,14 @@
     "sample": {
      "value": "apartment",
      "label": "Apartment",
-     "count": 458
+     "count": 459
     }
    }
   ]
+ },
+ {
+  "url": "https://auctiondunia.com/api/v1/utils/distinct-values?table=properties&column=city",
+  "lists": []
  },
  {
   "url": "https://auctiondunia.com/api/v1/properties?page=1&limit=12&sortBy=date&sortOrder=DESC",
@@ -69,55 +69,59 @@
      "nearbyFacilities"
     ],
     "sample": {
-     "id": 1217,
-     "createdAt": "2026-11-30T11:14:47.000Z",
-     "updatedAt": "2026-11-30T12:56:50.000Z",
+     "id": 1220,
+     "createdAt": "2026-12-02T09:55:14.000Z",
+     "updatedAt": "2026-12-02T09:57:47.000Z",
      "deletedAt": null,
      "createdBy": null,
-     "updatedBy": 4129,
+     "updatedBy": null,
      "deletedBy": null,
-     "name": "Plot",
-     "zohoId": 1045,
-     "description": "Facing: North facing. Possession: Physical. OC Received: No. Katha: B Katha",
-     "location": "Vidyamanya Nagar",
-     "address": "Vidyamanya Nagar,Peenya 2nd Stage, Bengaluru, 560091",
+     "name": "Independent House",
+     "zohoId": 1048,
+     "description": "Facing: East. Possession: Symbolic. OC Received: No",
+     "location": "Bagalagunte",
+     "address": "Bagalagunte, Bengaluru, 560073",
      "city": "Bengaluru",
      "state": "Karnataka",
-     "lat": "13.00604400",
-     "long": "77.49012100",
+     "lat": "13.05390700",
+     "long": "77.50435500",
      "configuration": null,
      "facing": null,
-     "marketValue": "6000000.00",
+     "marketValue": null,
      "googleMapsLinks": null,
-     "map": "https://maps.app.goo.gl/xPPB2mH94gP8kXVz8",
-     "emdPrice": "4080000.00",
-     "emdDate": "2027-01-11T00:00:00.000Z",
-     "type": "Plot",
+     "map": "https://maps.app.goo.gl/QfQdnFD6xnXktZVF6",
+     "emdPrice": "12900000.00",
+     "emdDate": "2026-12-22T00:00:00.000Z",
+     "type": "Independent House",
      "size": "1200.00",
      "rooms": 0,
      "bathrooms": 0,
-     "builtYear": 0,
-     "startingBid": "4080000.00",
-     "currentBid": "4080000.00",
-     "bidIncrement": "204000.00",
-     "auctionStart": "2027-01-12T00:00:00.000Z",
-     "auctionEnd": "2027-01-12T00:00:00.000Z",
-     "bank": "ARCIL",
-     "possessionStatus": "Physical",
+     "builtYear": 2011,
+     "startingBid": "12900000.00",
+     "currentBid": "12900000.00",
+     "bidIncrement": "645000.00",
+     "auctionStart": "2026-12-23T00:00:00.000Z",
+     "auctionEnd": "2026-12-23T00:00:00.000Z",
+     "bank": "Karur Vysya Bank Ltd.",
+     "possessionStatus": "Symbolic",
      "status": "active",
-     "images": [
-      "/uploads/properties/property-1796043410581-69011997.webp"
-     ],
+     "images": [],
      "imageUrl": null,
-     "amenities": "",
-     "nearbyFacilities": "Golden Valley School, ABBS Autonomous College, Suresh hospital",
-     "isActive": 0
+     "amenities": [],
+     "nearbyFacilities": [
+      "S L N Primary & High School",
+      "Widia Poornaprajna Pre-University College",
+      "Prakriya Hospitals",
+      "IKEA",
+      "Metro Station"
+     ],
+     "isActive": 1
     }
    }
   ]
  },
  {
-  "url": "https://auctiondunia.com/api/v1/utils/distinct-values?table=properties&column=city",
+  "url": "https://auctiondunia.com/api/v1/utils/distinct-values?table=properties&column=state",
   "lists": []
  },
  {
@@ -132,7 +136,7 @@
     ],
     "sample": {
      "city": "Bengaluru",
-     "count": 657,
+     "count": 660,
      "state": "Karnataka"
     }
    }
