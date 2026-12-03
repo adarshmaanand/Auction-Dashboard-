@@ -12,13 +12,17 @@
     "sample": {
      "value": "apartment",
      "label": "Apartment",
-     "count": 459
+     "count": 464
     }
    }
   ]
  },
  {
   "url": "https://auctiondunia.com/api/v1/utils/distinct-values?table=properties&column=city",
+  "lists": []
+ },
+ {
+  "url": "https://auctiondunia.com/api/v1/utils/distinct-values?table=properties&column=state",
   "lists": []
  },
  {
@@ -69,60 +73,60 @@
      "nearbyFacilities"
     ],
     "sample": {
-     "id": 1220,
-     "createdAt": "2026-12-02T09:55:14.000Z",
-     "updatedAt": "2026-12-02T09:57:47.000Z",
+     "id": 1230,
+     "createdAt": "2026-12-03T13:27:46.000Z",
+     "updatedAt": "2026-12-03T13:42:15.000Z",
      "deletedAt": null,
      "createdBy": null,
-     "updatedBy": null,
+     "updatedBy": 4129,
      "deletedBy": null,
-     "name": "Independent House",
-     "zohoId": 1048,
-     "description": "Facing: East. Possession: Symbolic. OC Received: No",
-     "location": "Bagalagunte",
-     "address": "Bagalagunte, Bengaluru, 560073",
-     "city": "Bengaluru",
-     "state": "Karnataka",
-     "lat": "13.05390700",
-     "long": "77.50435500",
+     "name": "Sadbhavana Township",
+     "zohoId": 1058,
+     "description": "Configuration: 2BHK. Facing: East. Possession: Physical. OC Received: No",
+     "location": "Pocharam village",
+     "address": "Pocharam village, Hyderabad",
+     "city": "Hyderabad",
+     "state": "Telangana",
+     "lat": "17.43104300",
+     "long": "78.64175200",
      "configuration": null,
      "facing": null,
-     "marketValue": null,
+     "marketValue": "0.00",
      "googleMapsLinks": null,
-     "map": "https://maps.app.goo.gl/QfQdnFD6xnXktZVF6",
-     "emdPrice": "12900000.00",
-     "emdDate": "2026-12-22T00:00:00.000Z",
-     "type": "Independent House",
-     "size": "1200.00",
-     "rooms": 0,
+     "map": "https://maps.app.goo.gl/cA4cBcG3gBuutFSW7",
+     "emdPrice": "1917000.00",
+     "emdDate": "2026-12-29T00:00:00.000Z",
+     "type": "Apartment",
+     "size": "748.00",
+     "rooms": 2,
      "bathrooms": 0,
-     "builtYear": 2011,
-     "startingBid": "12900000.00",
-     "currentBid": "12900000.00",
-     "bidIncrement": "645000.00",
-     "auctionStart": "2026-12-23T00:00:00.000Z",
-     "auctionEnd": "2026-12-23T00:00:00.000Z",
-     "bank": "Karur Vysya Bank Ltd.",
-     "possessionStatus": "Symbolic",
+     "builtYear": 2016,
+     "startingBid": "1917000.00",
+     "currentBid": "1917000.00",
+     "bidIncrement": "95850.00",
+     "auctionStart": "2026-12-30T00:00:00.000Z",
+     "auctionEnd": "2026-12-30T00:00:00.000Z",
+     "bank": "Bank of Baroda",
+     "possessionStatus": "Physical",
      "status": "active",
      "images": [],
      "imageUrl": null,
-     "amenities": [],
-     "nearbyFacilities": [
-      "S L N Primary & High School",
-      "Widia Poornaprajna Pre-University College",
-      "Prakriya Hospitals",
-      "IKEA",
-      "Metro Station"
+     "amenities": [
+      "Car Parking",
+      "Lift",
+      "CCTV",
+      "Security"
      ],
-     "isActive": 1
+     "nearbyFacilities": [
+      "Hello Kids Jignyasa -Preschool",
+      "Narayana Junior Colleges",
+      "Neelima hospitals",
+      "Mjr Square Mall"
+     ],
+     "isActive": 0
     }
    }
   ]
- },
- {
-  "url": "https://auctiondunia.com/api/v1/utils/distinct-values?table=properties&column=state",
-  "lists": []
  },
  {
   "url": "https://auctiondunia.com/api/v1/utils/city-counts",
@@ -136,7 +140,7 @@
     ],
     "sample": {
      "city": "Bengaluru",
-     "count": 660,
+     "count": 666,
      "state": "Karnataka"
     }
    }
