@@ -75,15 +75,15 @@
     "sample": {
      "id": 1232,
      "createdAt": "2026-12-04T08:02:01.000Z",
-     "updatedAt": "2026-12-04T08:03:22.000Z",
+     "updatedAt": "2026-12-04T12:03:15.000Z",
      "deletedAt": null,
      "createdBy": null,
-     "updatedBy": null,
+     "updatedBy": 4129,
      "deletedBy": null,
      "name": "CELEBRATION",
      "zohoId": 1060,
      "description": "Configuration: 2BHK. Facing: East. Possession: Physical. OC Received: No",
-     "location": "Ibbaluru, Bellandur",
+     "location": "Ibbaluru",
      "address": "Ibbaluru, Bellandur, Bengaluru, 560062",
      "city": "Bengaluru",
      "state": "Karnataka",
@@ -91,7 +91,7 @@
      "long": "77.66548300",
      "configuration": null,
      "facing": null,
-     "marketValue": null,
+     "marketValue": "12500000.00",
      "googleMapsLinks": null,
      "map": "https://maps.app.goo.gl/K9VehS6os91J9vYJ8",
      "emdPrice": "11300000.00",
@@ -109,26 +109,12 @@
      "bank": "Bajaj Housing Finance Ltd",
      "possessionStatus": "Physical",
      "status": "active",
-     "images": [],
+     "images": [
+      "/uploads/properties/property-1796385795408-194131310.webp"
+     ],
      "imageUrl": null,
-     "amenities": [
-      "Car Parking",
-      "Lift",
-      "CCTV",
-      "Security",
-      "Swimming Pool",
-      "clubhouse",
-      "cafeteria",
-      "community hall",
-      "children's play area"
-     ],
-     "nearbyFacilities": [
-      "Sri Sai Vidya Mandira",
-      "St. Francis College",
-      "Manipal Hospitals",
-      "Ecospace",
-      "Metro Station"
-     ],
+     "amenities": "Car Parking, Lift, CCTV, Security, Swimming Pool, clubhouse, cafeteria, community hall, children's play area",
+     "nearbyFacilities": "Sri Sai Vidya Mandira, St. Francis College, Manipal Hospitals, Ecospace, Metro Station",
      "isActive": 1
     }
    }
