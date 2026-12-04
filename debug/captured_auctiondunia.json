@@ -12,7 +12,7 @@
     "sample": {
      "value": "apartment",
      "label": "Apartment",
-     "count": 464
+     "count": 466
     }
    }
   ]
@@ -73,40 +73,40 @@
      "nearbyFacilities"
     ],
     "sample": {
-     "id": 1230,
-     "createdAt": "2026-12-03T13:27:46.000Z",
-     "updatedAt": "2026-12-03T13:42:15.000Z",
+     "id": 1232,
+     "createdAt": "2026-12-04T08:02:01.000Z",
+     "updatedAt": "2026-12-04T08:03:22.000Z",
      "deletedAt": null,
      "createdBy": null,
-     "updatedBy": 4129,
+     "updatedBy": null,
      "deletedBy": null,
-     "name": "Sadbhavana Township",
-     "zohoId": 1058,
+     "name": "CELEBRATION",
+     "zohoId": 1060,
      "description": "Configuration: 2BHK. Facing: East. Possession: Physical. OC Received: No",
-     "location": "Pocharam village",
-     "address": "Pocharam village, Hyderabad",
-     "city": "Hyderabad",
-     "state": "Telangana",
-     "lat": "17.43104300",
-     "long": "78.64175200",
+     "location": "Ibbaluru, Bellandur",
+     "address": "Ibbaluru, Bellandur, Bengaluru, 560062",
+     "city": "Bengaluru",
+     "state": "Karnataka",
+     "lat": "12.92659400",
+     "long": "77.66548300",
      "configuration": null,
      "facing": null,
-     "marketValue": "0.00",
+     "marketValue": null,
      "googleMapsLinks": null,
-     "map": "https://maps.app.goo.gl/cA4cBcG3gBuutFSW7",
-     "emdPrice": "1917000.00",
+     "map": "https://maps.app.goo.gl/K9VehS6os91J9vYJ8",
+     "emdPrice": "11300000.00",
      "emdDate": "2026-12-29T00:00:00.000Z",
      "type": "Apartment",
-     "size": "748.00",
+     "size": "1426.00",
      "rooms": 2,
      "bathrooms": 0,
-     "builtYear": 2016,
-     "startingBid": "1917000.00",
-     "currentBid": "1917000.00",
-     "bidIncrement": "95850.00",
+     "builtYear": 2012,
+     "startingBid": "11300000.00",
+     "currentBid": "11300000.00",
+     "bidIncrement": "565000.00",
      "auctionStart": "2026-12-30T00:00:00.000Z",
      "auctionEnd": "2026-12-30T00:00:00.000Z",
-     "bank": "Bank of Baroda",
+     "bank": "Bajaj Housing Finance Ltd",
      "possessionStatus": "Physical",
      "status": "active",
      "images": [],
@@ -115,15 +115,21 @@
       "Car Parking",
       "Lift",
       "CCTV",
-      "Security"
+      "Security",
+      "Swimming Pool",
+      "clubhouse",
+      "cafeteria",
+      "community hall",
+      "children's play area"
      ],
      "nearbyFacilities": [
-      "Hello Kids Jignyasa -Preschool",
-      "Narayana Junior Colleges",
-      "Neelima hospitals",
-      "Mjr Square Mall"
+      "Sri Sai Vidya Mandira",
+      "St. Francis College",
+      "Manipal Hospitals",
+      "Ecospace",
+      "Metro Station"
      ],
-     "isActive": 0
+     "isActive": 1
     }
    }
   ]
@@ -140,7 +146,7 @@
     ],
     "sample": {
      "city": "Bengaluru",
-     "count": 666,
+     "count": 668,
      "state": "Karnataka"
     }
    }
