@@ -1,27 +1,5 @@
 [
  {
-  "url": "https://auctiondunia.com/api/v1/utils/distinct-values?table=properties&column=state",
-  "lists": []
- },
- {
-  "url": "https://auctiondunia.com/api/v1/utils/type-counts",
-  "lists": [
-   {
-    "count": 7,
-    "keys": [
-     "value",
-     "label",
-     "count"
-    ],
-    "sample": {
-     "value": "apartment",
-     "label": "Apartment",
-     "count": 466
-    }
-   }
-  ]
- },
- {
   "url": "https://auctiondunia.com/api/v1/utils/distinct-values?table=properties&column=city",
   "lists": []
  },
@@ -73,49 +51,79 @@
      "nearbyFacilities"
     ],
     "sample": {
-     "id": 1232,
-     "createdAt": "2026-12-04T08:02:01.000Z",
-     "updatedAt": "2026-12-04T12:03:15.000Z",
+     "id": 1235,
+     "createdAt": "2026-12-05T07:27:38.000Z",
+     "updatedAt": "2026-12-05T07:29:49.000Z",
      "deletedAt": null,
      "createdBy": null,
-     "updatedBy": 4129,
+     "updatedBy": null,
      "deletedBy": null,
-     "name": "CELEBRATION",
-     "zohoId": 1060,
-     "description": "Configuration: 2BHK. Facing: East. Possession: Physical. OC Received: No",
-     "location": "Ibbaluru",
-     "address": "Ibbaluru, Bellandur, Bengaluru, 560062",
+     "name": "Shri Ram Liberty Square",
+     "zohoId": 1061,
+     "description": "Configuration: 3BHK. Facing: East. Possession: Physical. OC Received: No",
+     "location": "Glass Factory Layout,Bommasandra",
+     "address": "Glass Factory Layout,Bommasandra, Bengaluru, 560072",
      "city": "Bengaluru",
      "state": "Karnataka",
-     "lat": "12.92659400",
-     "long": "77.66548300",
+     "lat": "12.83006800",
+     "long": "77.70270500",
      "configuration": null,
      "facing": null,
-     "marketValue": "12500000.00",
+     "marketValue": null,
      "googleMapsLinks": null,
-     "map": "https://maps.app.goo.gl/K9VehS6os91J9vYJ8",
-     "emdPrice": "11300000.00",
-     "emdDate": "2026-12-29T00:00:00.000Z",
+     "map": "https://maps.app.goo.gl/RbPppuMNAsKjTVdQ7",
+     "emdPrice": "6600000.00",
+     "emdDate": "2027-01-04T00:00:00.000Z",
      "type": "Apartment",
-     "size": "1426.00",
-     "rooms": 2,
+     "size": "1010.00",
+     "rooms": 3,
      "bathrooms": 0,
-     "builtYear": 2012,
-     "startingBid": "11300000.00",
-     "currentBid": "11300000.00",
-     "bidIncrement": "565000.00",
-     "auctionStart": "2026-12-30T00:00:00.000Z",
-     "auctionEnd": "2026-12-30T00:00:00.000Z",
+     "builtYear": 2023,
+     "startingBid": "6600000.00",
+     "currentBid": "6600000.00",
+     "bidIncrement": "330000.00",
+     "auctionStart": "2027-01-05T00:00:00.000Z",
+     "auctionEnd": "2027-01-05T00:00:00.000Z",
      "bank": "Bajaj Housing Finance Ltd",
      "possessionStatus": "Physical",
      "status": "active",
-     "images": [
-      "/uploads/properties/property-1796385795408-194131310.webp"
-     ],
+     "images": [],
      "imageUrl": null,
-     "amenities": "Car Parking, Lift, CCTV, Security, Swimming Pool, clubhouse, cafeteria, community hall, children's play area",
-     "nearbyFacilities": "Sri Sai Vidya Mandira, St. Francis College, Manipal Hospitals, Ecospace, Metro Station",
+     "amenities": [
+      "Car Parking",
+      "Lift",
+      "CCTV",
+      "Security",
+      "Club House",
+      "Swimming Pool",
+      "Kids Play Area"
+     ],
+     "nearbyFacilities": [
+      "St. Joseph Chaminade Academy",
+      "St.Francis de Sales Degree College",
+      "SACRED OAK HOSPITAL",
+      "M5 Ecity Mall",
+      "Metro Station"
+     ],
      "isActive": 1
+    }
+   }
+  ]
+ },
+ {
+  "url": "https://auctiondunia.com/api/v1/utils/type-counts",
+  "lists": [
+   {
+    "count": 7,
+    "keys": [
+     "value",
+     "label",
+     "count"
+    ],
+    "sample": {
+     "value": "apartment",
+     "label": "Apartment",
+     "count": 467
     }
    }
   ]
@@ -132,10 +140,14 @@
     ],
     "sample": {
      "city": "Bengaluru",
-     "count": 668,
+     "count": 669,
      "state": "Karnataka"
     }
    }
   ]
+ },
+ {
+  "url": "https://auctiondunia.com/api/v1/utils/distinct-values?table=properties&column=state",
+  "lists": []
  }
 ]
