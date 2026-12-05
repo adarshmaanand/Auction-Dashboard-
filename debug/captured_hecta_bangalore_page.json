@@ -32,6 +32,10 @@
   ]
  },
  {
+  "url": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261203&st=env&sjk=6893438784427688",
+  "lists": []
+ },
+ {
   "url": "https://api.hecta.co/api/propertyList1?sortBy=closing_soon&type=published",
   "lists": [
    {
@@ -120,10 +124,6 @@
     }
    }
   ]
- },
- {
-  "url": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261203&st=env&sjk=6289321641431387",
-  "lists": []
  },
  {
   "url": "https://maps.googleapis.com/maps/api/mapsjs/gen_204?csp_test=true",
