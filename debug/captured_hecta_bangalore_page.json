@@ -122,11 +122,11 @@
   ]
  },
  {
-  "url": "https://maps.googleapis.com/maps/api/mapsjs/gen_204?csp_test=true",
+  "url": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261203&st=env&sjk=6289321641431387",
   "lists": []
  },
  {
-  "url": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261203&st=env&sjk=812185125747534",
+  "url": "https://maps.googleapis.com/maps/api/mapsjs/gen_204?csp_test=true",
   "lists": []
  }
 ]
