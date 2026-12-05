@@ -1,20 +1,31 @@
 {
-  "_help": "mode api calls a JSON address directly ({page} in api_url becomes 1..max_pages). mode json_sniff opens the page in a browser and reads the JSON the site itself loads. After a run, read the Actions log and debug/captured_<name>.json. default_city is added to every record, so set it to Bengaluru only for sources already filtered to Bangalore.",
+  "_help": "Only Bangalore apartments and villas with an auction date of today or later are kept. mode findauction reads findauction.in search pages (all pages, no browser). mode api calls a JSON address directly. mode json_sniff opens the page in a browser and reads the JSON the site loads. {today} and {page} are filled in automatically. Set enabled to false to switch a source off. After a run, see the Actions log and debug/ files.",
   "sources": [
+    {
+      "name": "FindAuction Flats",
+      "enabled": true,
+      "mode": "findauction",
+      "type": "Apartment",
+      "pages": "https://findauction.in/search?location=bangalore&search_slug=all&category=flat&fromdate={today}&page={page}&sort=sortby%3Adefault",
+      "max_pages": 70,
+      "url": "https://findauction.in/"
+    },
+    {
+      "name": "FindAuction Houses",
+      "enabled": true,
+      "mode": "findauction",
+      "type": "Villa",
+      "title_filter": "house|villa|bungalow|duplex|row",
+      "pages": "https://findauction.in/search?location=bangalore&search_slug=all&category=house&fromdate={today}&page={page}&sort=sortby%3Adefault",
+      "max_pages": 40,
+      "url": "https://findauction.in/"
+    },
     {
       "name": "AuctionDunia API",
       "enabled": true,
       "mode": "api",
       "api_url": "https://auctiondunia.com/api/v1/properties?page={page}&limit=50&sortBy=date&sortOrder=DESC",
       "max_pages": 30,
-      "url": "https://auctiondunia.com/bank-auction-properties",
-      "default_city": "",
-      "link_template": "https://auctiondunia.com/bank-auction-properties/{slug}"
-    },
-    {
-      "name": "AuctionDunia",
-      "enabled": true,
-      "mode": "json_sniff",
       "url": "https://auctiondunia.com/bank-auction-properties",
       "default_city": "",
       "link_template": "https://auctiondunia.com/bank-auction-properties/{slug}"
@@ -28,12 +39,12 @@
       "link_template": "https://hecta.co/property/{slug}/"
     },
     {
-      "name": "Hecta home",
+      "name": "AuctionDunia (browser)",
       "enabled": false,
       "mode": "json_sniff",
-      "url": "https://hecta.co/",
+      "url": "https://auctiondunia.com/bank-auction-properties",
       "default_city": "",
-      "link_template": "https://hecta.co/property/{slug}/"
+      "link_template": "https://auctiondunia.com/bank-auction-properties/{slug}"
     }
   ]
 }
