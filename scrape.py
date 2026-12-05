@@ -216,7 +216,11 @@ def flat(d, pre=""):
         key = (pre + k).lower()
         if isinstance(v, dict):
             r.update(flat(v, key + "."))
-        elif not isinstance(v, list):
+        elif isinstance(v, list):
+            if v and all(isinstance(x, dict) for x in v):
+                for i, x in enumerate(v[:6]):  # e.g. several auction rounds
+                    r.update(flat(x, f"{key}.{i}."))
+        else:
             r[key] = v
     return r
 
@@ -249,6 +253,25 @@ DATE_PATTERNS = [r"auction.*(date|time|on)", r"e_?auction", r"bid.*(date|time)",
 DATE_EXCLUDE = r"created|updated|deleted|inspection|emd|start|possession|publish"
 
 
+def pick_auction(f, today):
+    """(date, prefix): the soonest upcoming auction date, or the latest past one if none is upcoming."""
+    cands = []
+    for pat in DATE_PATTERNS:
+        for k, v in f.items():
+            if re.search(DATE_EXCLUDE, k) or not re.search(pat, k) or v in (None, "", 0):
+                continue
+            d = parse_date(str(v))
+            if d:
+                cands.append((d, k))
+        if cands:
+            break
+    if not cands:
+        return None, ""
+    future = sorted(c for c in cands if c[0] >= today)
+    d, k = future[0] if future else max(cands)
+    return d, (k.rsplit(".", 1)[0] if "." in k else "")
+
+
 def items_from_json(caught, src, rates, stats):
     items = []
     for c in caught:
@@ -271,14 +294,16 @@ def items_from_json(caught, src, rates, stats):
                 if not in_blr:
                     stats["dropped: not Bangalore"] += 1
                     continue
-                pr = pick_first(f, PRICE_PATTERNS, PRICE_EXCLUDE, "num")
+                auc, prefix = pick_auction(f, date.today().isoformat())
+                near = {k: v for k, v in f.items() if prefix and k.startswith(prefix + ".")}
+                pr = (pick_first(near, PRICE_PATTERNS, PRICE_EXCLUDE, "num") if near else None) \
+                    or pick_first(f, PRICE_PATTERNS, PRICE_EXCLUDE, "num")
                 price = int(pr) if isinstance(pr, (int, float)) else parse_price(str(pr)) if pr else None
                 if not price:
                     stats["dropped: no price field"] += 1
                     if stats["dropped: no price field"] == 1:
                         print(f"  example record without a price field - keys: {list(f.keys())[:40]}")
                     continue
-                auc = parse_date(str(pick_first(f, DATE_PATTERNS, DATE_EXCLUDE) or ""))
                 title = str(pick(f, r"^(.*\.)?(property_?name|name|title)$") or "")[:80]
                 addr = str(pick(f, r"address|locality|location|area") or "")
                 slug = pick(f, r"slug|^(.*\.)?(url|link)$") or pick(f, r"(^|\.)id$")
