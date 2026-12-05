@@ -24,7 +24,7 @@
       "enabled": true,
       "mode": "json_sniff",
       "url": "https://hecta.co/bangalore",
-      "default_city": "Bengaluru",
+      "default_city": "",
       "link_template": "https://hecta.co/property/{slug}/"
     },
     {
