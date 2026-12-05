@@ -263,13 +263,20 @@ def items_from_json(caught, src, rates, stats):
                 if not typ:
                     stats["dropped: not apartment/villa"] += 1
                     continue
-                if not is_bangalore(blob + " " + src.get("default_city", "")):
+                city_val = pick_first(f, [r"(^|\.)city(_?name)?$", r"(^|\.)district$"], r"phonetic")
+                if city_val:
+                    in_blr = is_bangalore(str(city_val))
+                else:
+                    in_blr = is_bangalore(blob + " " + src.get("default_city", ""))
+                if not in_blr:
                     stats["dropped: not Bangalore"] += 1
                     continue
                 pr = pick_first(f, PRICE_PATTERNS, PRICE_EXCLUDE, "num")
                 price = int(pr) if isinstance(pr, (int, float)) else parse_price(str(pr)) if pr else None
                 if not price:
                     stats["dropped: no price field"] += 1
+                    if stats["dropped: no price field"] == 1:
+                        print(f"  example record without a price field - keys: {list(f.keys())[:40]}")
                     continue
                 auc = parse_date(str(pick_first(f, DATE_PATTERNS, DATE_EXCLUDE) or ""))
                 title = str(pick(f, r"^(.*\.)?(property_?name|name|title)$") or "")[:80]
