@@ -10,7 +10,8 @@ Works whether this file sits in the repo root or in a scraper/ subfolder.
 
 Source modes (set "mode" in sources.json):
   json_sniff  open the page in a browser and read the JSON the site itself loads
-  api         call a JSON address directly (fast, no browser)   <- new
+  api         call a JSON address directly (fast, no browser)
+  findauction read findauction.in search pages (plain HTML, all pages)  <- new
   (default)   CSS selectors on the page HTML
 
 Every run writes debug/captured_<source>.json and prints why records were dropped.
@@ -234,19 +235,23 @@ def pick(f, pattern, want=None):
     return None
 
 
-def pick_first(f, patterns, exclude=None, want=None):
+def pick_first(f, patterns, exclude=None, want=None, min_val=None):
     """Try each pattern in order; skip keys matching `exclude` (e.g. createdAt, emdAmount)."""
     for pat in patterns:
         for k, v in f.items():
             if exclude and re.search(exclude, k):
                 continue
             if re.search(pat, k) and v not in (None, "", 0):
-                if want == "num" and not isinstance(v, (int, float)) and parse_price(str(v)) is None:
-                    continue
+                if want == "num":
+                    n = v if isinstance(v, (int, float)) else parse_price(str(v))
+                    if n is None or (min_val and n < min_val):
+                        continue
                 return v
     return None
 
 
+NO_PRICE_EXAMPLES = []
+PRICE_FALLBACK = [r"upset", r"starting|minimum|min_?bid|base", r"value"]
 PRICE_PATTERNS = [r"reserve", r"(^|\.)(base_?)?price", r"price|amount"]
 PRICE_EXCLUDE = r"emd|earnest|deposit|increment|created|updated|deleted|market|per_?sq"
 DATE_PATTERNS = [r"auction.*(date|time|on)", r"e_?auction", r"bid.*(date|time)", r"(end|clos).*(date|time)", r"date"]
@@ -297,12 +302,13 @@ def items_from_json(caught, src, rates, stats):
                 auc, prefix = pick_auction(f, date.today().isoformat())
                 near = {k: v for k, v in f.items() if prefix and k.startswith(prefix + ".")}
                 pr = (pick_first(near, PRICE_PATTERNS, PRICE_EXCLUDE, "num") if near else None) \
-                    or pick_first(f, PRICE_PATTERNS, PRICE_EXCLUDE, "num")
+                    or pick_first(f, PRICE_PATTERNS, PRICE_EXCLUDE, "num") \
+                    or pick_first(f, PRICE_FALLBACK, PRICE_EXCLUDE, "num", 100000)
                 price = int(pr) if isinstance(pr, (int, float)) else parse_price(str(pr)) if pr else None
                 if not price:
                     stats["dropped: no price field"] += 1
-                    if stats["dropped: no price field"] == 1:
-                        print(f"  example record without a price field - keys: {list(f.keys())[:40]}")
+                    if len(NO_PRICE_EXAMPLES) < 3:
+                        NO_PRICE_EXAMPLES.append({k: str(v)[:70] for k, v in list(f.items())[:60]})
                     continue
                 title = str(pick(f, r"^(.*\.)?(property_?name|name|title)$") or "")[:80]
                 addr = str(pick(f, r"address|locality|location|area") or "")
@@ -353,8 +359,122 @@ def sel_text(el, css):
     return n.get_text(" ", strip=True) if n else ""
 
 
+# ---------- findauction.in (server-rendered pages, no browser needed) ----------
+AUCTION_HREF = re.compile(r"/auction/[^/]+/[^/?#]+-\d+/?$")
+PRICE_RE = re.compile(r"(?<![\d,.])(\d{1,3}(?:,\d{2,3})+)(?![\d,])")
+DATE_RE = re.compile(r"\b(\d{1,2}\s+[A-Za-z]{3,9}\s+\d{4})\b")
+
+
+def card_texts(soup, base):
+    """[(link, card text)] in page order. Works without knowing the page's CSS classes:
+    the text of one listing runs from its first link to the first link of the next listing."""
+    anchors, seen = [], set()
+    for a in soup.find_all("a", href=AUCTION_HREF):
+        h = urljoin(base, a["href"])
+        if h not in seen:
+            seen.add(h)
+            anchors.append((h, a))
+    out = []
+    for i, (h, a) in enumerate(anchors):
+        parts, size = [], 0
+        for node in a.find_all_next(string=True):
+            other = node.find_parent("a", href=AUCTION_HREF)
+            if other is not None and urljoin(base, other["href"]) != h:
+                break  # reached the next listing
+            t = node.strip()
+            if t:
+                parts.append(t)
+                size += len(t)
+            if size > 700:
+                break
+        out.append((h, " | ".join(parts)))
+    return out
+
+
+def strip_bank(society, slug):
+    """Drop the bank name (shown after the society name, sometimes twice) from the society text."""
+    words = society.split()
+    changed = True
+    while changed and words:
+        changed = False
+        for k in range(1, 7):  # repeated trailing phrase, e.g. "HDFC Bank HDFC Bank"
+            if len(words) >= 2 * k and [w.lower() for w in words[-k:]] == [w.lower() for w in words[-2 * k:-k]]:
+                words = words[:-k]
+                changed = True
+                break
+        for k in range(1, 7):  # trailing words that spell the bank slug, e.g. "karnataka grameena bank"
+            if len(words) > k and "".join(words[-k:]).lower() == slug.lower():
+                words = words[:-k]
+                changed = True
+                break
+    return " ".join(words)
+
+
+def scrape_findauction(src, rates, stats):
+    today = date.today().isoformat()
+    must = re.compile(src["title_filter"], re.I) if src.get("title_filter") else None
+    items, seen = [], set()
+    for page in range(1, src.get("max_pages", 60) + 1):
+        url = src["pages"].format(page=page, today=today)
+        try:
+            soup = BeautifulSoup(fetch(url, False), "lxml")
+        except Exception as e:
+            print(f"  ! {url}: {e}", file=sys.stderr)
+            break
+        fresh = [(h, t) for h, t in card_texts(soup, url) if h not in seen]
+        print(f"  page {page}: {len(fresh)} new listings")
+        if not fresh:
+            break
+        for link, text in fresh:
+            seen.add(link)
+            stats["records seen"] += 1
+            parts = text.split(" | ")
+            title = parts[0]
+            if must and not must.search(title):
+                stats["dropped: not the wanted property type"] += 1
+                continue
+            if re.search(r"cancel|postpone|withdrawn", text, re.I):
+                stats["dropped: cancelled or postponed"] += 1
+                continue
+            m = PRICE_RE.search(text)
+            price = parse_price(m.group(1)) if m else None
+            if not price:
+                stats["dropped: no price field"] += 1
+                continue
+            dm = DATE_RE.search(text)
+            auc = parse_date(dm.group(1)) if dm else None
+            sm = re.search(r"([\d,]+(?:\.\d+)?)\s*Sq\.?\s*Ft", text, re.I)
+            sqft = int(float(sm.group(1).replace(",", ""))) if sm else None
+            bank = (re.search(r"/auction/([^/]+)/", link) or [None, ""])[1]
+            society = next((x.replace("🏢", "").strip() for x in parts[1:3] if x.startswith("🏢")), "")
+            society = strip_bank(society, bank)
+            lm = re.search(r"\bin\s+(.+)$", title)
+            locality = re.sub(r",?\s*(Bangalore|Bengaluru)\s*$", "", lm.group(1) if lm else title, flags=re.I).strip(", ")
+            blob = f"{title} {society} {link}"
+            area = match_area(blob, rates)
+            typ = src.get("type") or detect_type(blob) or "Apartment"
+            nm = re.search(r"(Re auction[^|]*|\d+% Drop from [\d,]+)", text)
+            em = re.search(r"EMD\s*([\d,]+)", text)
+            pm = re.search(r"(Physical|Symbolic|Constructive)\s+Possession", text, re.I)
+            items.append({
+                "id": hashlib.md5(link.encode()).hexdigest()[:12],
+                "source": src["name"], "name": (f"{society}, {locality}" if society else title)[:80],
+                "title": typ, "type": typ, "area": area or locality or "Bengaluru",
+                "address": f"{title}" + (f" ({society})" if society else ""),
+                "lat": None, "lng": None, "sqft": sqft, "age_years": None, "khata": None,
+                "reserve_price": price, "market_value": market_value(area, typ, sqft, rates),
+                "auction_date": auc, "url": link, "bank": bank,
+                "emd": parse_price(em.group(1)) if em else None,
+                "possession": pm.group(1).title() if pm else None,
+                "price_note": nm.group(1).strip() if nm else None})
+        time.sleep(2)  # be polite
+    return items
+
+
 def scrape_source(src, rates, stats):
     mode = src.get("mode")
+    if mode == "findauction":
+        return scrape_findauction(src, rates, stats)
     if mode in ("json_sniff", "api"):
         caught = sniff(src["url"]) if mode == "json_sniff" else fetch_api(src)
         write_debug(caught, src["name"])
@@ -452,6 +572,13 @@ def main():
             continue
         out[i["id"]] = i
     print("Summary:", dict(stats) or "no records seen")
+    if NO_PRICE_EXAMPLES:
+        dbg = ROOT / "debug"
+        dbg.mkdir(exist_ok=True)
+        (dbg / "no_price_examples.json").write_text(json.dumps(NO_PRICE_EXAMPLES, indent=1, ensure_ascii=False))
+        print("Records dropped for no price (also saved to debug/no_price_examples.json):")
+        for ex in NO_PRICE_EXAMPLES[:2]:
+            print("  ", ex)
 
     if not found and prev:
         print("Nothing scraped; keeping previous data.json untouched.")
