@@ -32,6 +32,10 @@
   ]
  },
  {
+  "url": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261203&st=env&sjk=7459584907745580",
+  "lists": []
+ },
+ {
   "url": "https://api.hecta.co/api/propertyList1?sortBy=closing_soon&type=published",
   "lists": [
    {
@@ -59,6 +63,7 @@
      "borrower_detokenized",
      "latitude",
      "priority",
+     "surveyor",
      "trending",
      "longitude",
      "categories",
@@ -78,44 +83,45 @@
      "score"
     ],
     "sample": {
-     "uid": "P76577",
-     "bank": "Bank of India",
-     "city": "Lucknow",
-     "city_phonetic": "Lucknow",
-     "date": "2026-12-12T11:00:00Z",
-     "slug": "independent-house-in-lucknow-22",
+     "uid": "P140075",
+     "bank": "SMFG India Home Finance Co Ltd",
+     "city": "Mathura",
+     "city_phonetic": "Mathura",
+     "date": "2026-12-14T11:00:00Z",
+     "slug": "residential-plot-in-girraj-vatika-ronchi-bangur-mathura",
      "type": "Prop",
      "stage": 1,
      "state": "Uttar Pradesh",
      "state_phonetic": "Uttar Pradesh",
-     "title": "Independent House in Mansarovar Yojana, Lucknow",
-     "title_partial": "Independent House in Mansarovar Yojana, Lucknow",
+     "title": "House in Girraj Vatika, Ronchi Bangur, Mathura",
+     "title_partial": "House in Girraj Vatika, Ronchi Bangur, Mathura",
      "status": 1,
-     "address": "House on Plot No 1/138, Type D, Sector - O, Mansarovar Yojana, Kanpur Road, Lucknow",
-     "address_partial": "House on Plot No 1/138, Type D, Sector - O, Mansarovar Yojana, Kanpur Road, Lucknow",
-     "address_phonetic": "House on Plot No 1/138, Type D, Sector - O, Mansarovar Yojana, Kanpur Road, Lucknow",
-     "prop_id": "76577",
-     "borrower": "KAMAL KANT SAXENA",
-     "borrower_phonetic": "KAMAL KANT SAXENA",
-     "borrower_detokenized": "KAMAL KANT SAXENA",
-     "latitude": 26.4579386,
-     "priority": "P2",
+     "address": "Plot No. 226, Girraj Vatika, Ronchi Bangur, Mathura",
+     "address_partial": "Plot No. 226, Girraj Vatika, Ronchi Bangur, Mathura",
+     "address_phonetic": "Plot No. 226, Girraj Vatika, Ronchi Bangur, Mathura",
+     "prop_id": "140075",
+     "borrower": "Roop Singh, Mithalesh Devi",
+     "borrower_phonetic": "Roop Singh, Mithalesh Devi",
+     "borrower_detokenized": "Roop Singh, Mithalesh Devi",
+     "latitude": 22.3228333,
+     "priority": "P1",
+     "surveyor": "Sanket Jigneshbhai Jani",
      "trending": 0,
-     "longitude": 80.2249918,
-     "categories": "Independent House",
-     "categories_phonetic": "Independent House",
-     "created_at": "2025-10-19T00:14:51Z",
+     "longitude": 73.1868458,
+     "categories": "Residential House/Building",
+     "categories_phonetic": "Residential House/Building",
+     "created_at": "2026-05-14T09:49:42Z",
      "created_by": "1428",
-     "updated_at": "2026-11-21T11:28:33Z",
+     "updated_at": "2026-11-21T14:09:27Z",
      "modified_by": "1428",
-     "property_tags": "Independent House in Lucknow",
-     "reserve_price": 20000000,
-     "property_image": "https://hecta.blob.core.windows.net/hecta-website/property/76577/Residential_propid_259997_BKID6827kamal_467546.jpg",
-     "application_date": "2026-12-11T00:00:00Z",
-     "possession_status": "Symbolic Possession",
-     "property_location": "26.4579386,80.2249918",
-     "id": "151077",
-     "_version_": 1882623649729478700,
+     "property_tags": "Residential Plot in Girraj Vatika, Mauza Ronchi Bangur, Mathura",
+     "reserve_price": 1400000,
+     "property_image": "https://hecta.blob.core.windows.net/hecta-website/property/140075/IMG-20260820-WA0022-1787329873808.jpg",
+     "application_date": "2026-12-12T00:00:00Z",
+     "possession_status": "N/A",
+     "property_location": "22.3228333,73.1868458",
+     "id": "1780622446992",
+     "_version_": 1882623753044623400,
      "score": 2
     }
    }
@@ -123,10 +129,6 @@
  },
  {
   "url": "https://maps.googleapis.com/maps/api/mapsjs/gen_204?csp_test=true",
-  "lists": []
- },
- {
-  "url": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261203&st=env&sjk=4735323139446527",
   "lists": []
  }
 ]
