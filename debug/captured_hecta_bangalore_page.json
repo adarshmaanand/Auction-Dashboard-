@@ -32,6 +32,10 @@
   ]
  },
  {
+  "url": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261203&st=env&sjk=2631049831916638",
+  "lists": []
+ },
+ {
   "url": "https://api.hecta.co/api/propertyList1?sortBy=closing_soon&type=published",
   "lists": [
    {
@@ -59,7 +63,6 @@
      "borrower_detokenized",
      "latitude",
      "priority",
-     "surveyor",
      "trending",
      "longitude",
      "categories",
@@ -79,45 +82,44 @@
      "score"
     ],
     "sample": {
-     "uid": "P140075",
-     "bank": "SMFG India Home Finance Co Ltd",
-     "city": "Mathura",
-     "city_phonetic": "Mathura",
-     "date": "2026-12-14T11:00:00Z",
-     "slug": "residential-plot-in-girraj-vatika-ronchi-bangur-mathura",
+     "uid": "P27272",
+     "bank": "Punjab National Bank",
+     "city": "Ghaziabad",
+     "city_phonetic": "Ghaziabad",
+     "date": "2026-12-15T11:00:00Z",
+     "slug": "residential-flat-in-asra-2-mandola-vihar-ghaziabad",
      "type": "Prop",
      "stage": 1,
      "state": "Uttar Pradesh",
      "state_phonetic": "Uttar Pradesh",
-     "title": "House in Girraj Vatika, Ronchi Bangur, Mathura",
-     "title_partial": "House in Girraj Vatika, Ronchi Bangur, Mathura",
+     "title": "1BHK Residential Flat in Asra-2, Mandola Vihar, Ghaziabad",
+     "title_partial": "1BHK Residential Flat in Asra-2, Mandola Vihar, Ghaziabad",
      "status": 1,
-     "address": "Plot No. 226, Girraj Vatika, Ronchi Bangur, Mathura",
-     "address_partial": "Plot No. 226, Girraj Vatika, Ronchi Bangur, Mathura",
-     "address_phonetic": "Plot No. 226, Girraj Vatika, Ronchi Bangur, Mathura",
-     "prop_id": "140075",
-     "borrower": "Roop Singh, Mithalesh Devi",
-     "borrower_phonetic": "Roop Singh, Mithalesh Devi",
-     "borrower_detokenized": "Roop Singh, Mithalesh Devi",
-     "latitude": 22.3228333,
-     "priority": "P1",
-     "surveyor": "Sanket Jigneshbhai Jani",
+     "address": "Flat No B-07/12, 1st Floor, Asra Type-2, Sector-4A, Mandola Vihar, Ghaziabad ",
+     "address_partial": "Flat No B-07/12, 1st Floor, Asra Type-2, Sector-4A, Mandola Vihar, Ghaziabad ",
+     "address_phonetic": "Flat No B-07/12, 1st Floor, Asra Type-2, Sector-4A, Mandola Vihar, Ghaziabad ",
+     "prop_id": "27272",
+     "borrower": "M/S Sarojayant Educations Pvt. Ltd",
+     "borrower_phonetic": "M/S Sarojayant Educations Pvt. Ltd",
+     "borrower_detokenized": "M/S Sarojayant Educations Pvt. Ltd",
+     "latitude": 28.7994335,
+     "priority": "P2",
      "trending": 0,
-     "longitude": 73.1868458,
-     "categories": "Residential House/Building",
-     "categories_phonetic": "Residential House/Building",
-     "created_at": "2026-05-14T09:49:42Z",
-     "created_by": "1428",
-     "updated_at": "2026-11-21T14:09:27Z",
+     "longitude": 77.2717642,
+     "categories": "Residential Flat",
+     "categories_phonetic": "Residential Flat",
+     "created_at": "2025-03-25T18:27:39Z",
+     "created_by": "1411",
+     "updated_at": "2026-11-21T11:58:44Z",
      "modified_by": "1428",
-     "property_tags": "Residential Plot in Girraj Vatika, Mauza Ronchi Bangur, Mathura",
-     "reserve_price": 1400000,
-     "property_image": "https://hecta.blob.core.windows.net/hecta-website/property/140075/IMG-20260820-WA0022-1787329873808.jpg",
-     "application_date": "2026-12-12T00:00:00Z",
+     "property_tags": "M/S Sarojayant Educations Pvt. Ltd",
+     "reserve_price": 1335000,
+     "property_image": "https://hecta.blob.core.windows.net/hecta-website/2025/03/watermark-attachments/1742886241122_Screenshot 2025-03-25 123343.png",
+     "application_date": "2026-12-13T00:00:00Z",
      "possession_status": "N/A",
-     "property_location": "22.3228333,73.1868458",
-     "id": "1780622446992",
-     "_version_": 1882623753044623400,
+     "property_location": "28.7994335,77.2717642",
+     "id": "24824",
+     "_version_": 1882623593800532000,
      "score": 2
     }
    }
@@ -125,10 +127,6 @@
  },
  {
   "url": "https://maps.googleapis.com/maps/api/mapsjs/gen_204?csp_test=true",
-  "lists": []
- },
- {
-  "url": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261203&st=env&sjk=3461495659229299",
   "lists": []
  }
 ]
