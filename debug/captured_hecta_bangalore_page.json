@@ -32,10 +32,6 @@
   ]
  },
  {
-  "url": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261203&st=env&sjk=2631049831916638",
-  "lists": []
- },
- {
   "url": "https://api.hecta.co/api/propertyList1?sortBy=closing_soon&type=published",
   "lists": [
    {
@@ -82,44 +78,44 @@
      "score"
     ],
     "sample": {
-     "uid": "P27272",
-     "bank": "Punjab National Bank",
-     "city": "Ghaziabad",
-     "city_phonetic": "Ghaziabad",
-     "date": "2026-12-15T11:00:00Z",
-     "slug": "residential-flat-in-asra-2-mandola-vihar-ghaziabad",
+     "uid": "P67653",
+     "bank": "Bank of India",
+     "city": "Aligarh",
+     "city_phonetic": "Aligarh",
+     "date": "2026-12-14T00:00:00Z",
+     "slug": "independent-house-in-niranjanpuri-gaushala-1",
      "type": "Prop",
      "stage": 1,
      "state": "Uttar Pradesh",
      "state_phonetic": "Uttar Pradesh",
-     "title": "1BHK Residential Flat in Asra-2, Mandola Vihar, Ghaziabad",
-     "title_partial": "1BHK Residential Flat in Asra-2, Mandola Vihar, Ghaziabad",
+     "title": "Independent House in Niranjanpuri, Gaushala, Aligarh",
+     "title_partial": "Independent House in Niranjanpuri, Gaushala, Aligarh",
      "status": 1,
-     "address": "Flat No B-07/12, 1st Floor, Asra Type-2, Sector-4A, Mandola Vihar, Ghaziabad ",
-     "address_partial": "Flat No B-07/12, 1st Floor, Asra Type-2, Sector-4A, Mandola Vihar, Ghaziabad ",
-     "address_phonetic": "Flat No B-07/12, 1st Floor, Asra Type-2, Sector-4A, Mandola Vihar, Ghaziabad ",
-     "prop_id": "27272",
-     "borrower": "M/S Sarojayant Educations Pvt. Ltd",
-     "borrower_phonetic": "M/S Sarojayant Educations Pvt. Ltd",
-     "borrower_detokenized": "M/S Sarojayant Educations Pvt. Ltd",
-     "latitude": 28.7994335,
+     "address": "House No. 5/182a, Niranjanpuri, Gaushala, Khair Road, Aligarh",
+     "address_partial": "House No. 5/182a, Niranjanpuri, Gaushala, Khair Road, Aligarh",
+     "address_phonetic": "House No. 5/182a, Niranjanpuri, Gaushala, Khair Road, Aligarh",
+     "prop_id": "67653",
+     "borrower": "M/s Prachi Industries",
+     "borrower_phonetic": "M/s Prachi Industries",
+     "borrower_detokenized": "M/s Prachi Industries",
+     "latitude": 27.8916433,
      "priority": "P2",
      "trending": 0,
-     "longitude": 77.2717642,
-     "categories": "Residential Flat",
-     "categories_phonetic": "Residential Flat",
-     "created_at": "2025-03-25T18:27:39Z",
-     "created_by": "1411",
-     "updated_at": "2026-11-21T11:58:44Z",
-     "modified_by": "1428",
-     "property_tags": "M/S Sarojayant Educations Pvt. Ltd",
-     "reserve_price": 1335000,
-     "property_image": "https://hecta.blob.core.windows.net/hecta-website/2025/03/watermark-attachments/1742886241122_Screenshot 2025-03-25 123343.png",
-     "application_date": "2026-12-13T00:00:00Z",
-     "possession_status": "N/A",
-     "property_location": "28.7994335,77.2717642",
-     "id": "24824",
-     "_version_": 1882623593800532000,
+     "longitude": 78.0845004,
+     "categories": "Residential House/Building",
+     "categories_phonetic": "Residential House/Building",
+     "created_at": "2025-09-24T03:43:29Z",
+     "created_by": "1428",
+     "updated_at": "2026-11-12T12:50:10Z",
+     "modified_by": "17410",
+     "property_tags": "Independent House in Niranjanpuri, Gaushala, Aligarh",
+     "reserve_price": 4780500,
+     "property_image": "https://hecta.blob.core.windows.net/hecta-website/property/67653/Residential_propid_253875_BKIDAGR13722162_423203.jpg",
+     "application_date": "2026-12-14T00:00:00Z",
+     "possession_status": "Symbolic Possession",
+     "property_location": "27.8916433,78.0845004",
+     "id": "143018",
+     "_version_": 1882623634562875400,
      "score": 2
     }
    }
@@ -127,6 +123,10 @@
  },
  {
   "url": "https://maps.googleapis.com/maps/api/mapsjs/gen_204?csp_test=true",
+  "lists": []
+ },
+ {
+  "url": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261207&st=env&sjk=2428559008627591",
   "lists": []
  }
 ]
