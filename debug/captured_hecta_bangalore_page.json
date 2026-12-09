@@ -32,6 +32,10 @@
   ]
  },
  {
+  "url": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261208&st=env&sjk=8228410285739558",
+  "lists": []
+ },
+ {
   "url": "https://api.hecta.co/api/propertyList1?sortBy=closing_soon&type=published",
   "lists": [
    {
@@ -64,7 +68,6 @@
      "categories",
      "categories_phonetic",
      "created_at",
-     "created_by",
      "updated_at",
      "modified_by",
      "property_tags",
@@ -78,44 +81,43 @@
      "score"
     ],
     "sample": {
-     "uid": "P63373",
-     "bank": "Karnataka Bank",
-     "city": "Hyderabad",
-     "city_phonetic": "Hyderabad",
-     "date": "2026-12-16T11:00:00Z",
-     "slug": "residential-plot-in-bharathi-nagar-colony-alwal",
+     "uid": "P5605",
+     "bank": "Bank of Baroda",
+     "city": "Satara",
+     "city_phonetic": "Satara",
+     "date": "2026-12-17T15:00:00Z",
+     "slug": "residential-flat-in-radhakrishna-residency-1-satara",
      "type": "Prop",
      "stage": 1,
-     "state": "Telangana",
-     "state_phonetic": "Telangana",
-     "title": "Residential House in Bharathi Nagar Colony, Alwal, Malkajrigi, Ranga Reddy, Hyderabad",
-     "title_partial": "Residential House in Bharathi Nagar Colony, Alwal, Malkajrigi, Ranga Reddy, Hyderabad",
+     "state": "Maharashtra",
+     "state_phonetic": "Maharashtra",
+     "title": "Residential Flat in Radhakrishna Residency 1 Satara",
+     "title_partial": "Residential Flat in Radhakrishna Residency 1 Satara",
      "status": 1,
-     "address": "H.No. 1-9-8, Plot No 7, Bharathi Nagar Colony, Alwal, Malkajrigi, Rangareddy, Hyderabad",
-     "address_partial": "H.No. 1-9-8, Plot No 7, Bharathi Nagar Colony, Alwal, Malkajrigi, Rangareddy, Hyderabad",
-     "address_phonetic": "H.No. 1-9-8, Plot No 7, Bharathi Nagar Colony, Alwal, Malkajrigi, Rangareddy, Hyderabad",
-     "prop_id": "63373",
-     "borrower": "Mr. Ponnambalam Chandra Sheker, Mrs. C S Vijaya Lakshmi",
-     "borrower_phonetic": "Mr. Ponnambalam Chandra Sheker, Mrs. C S Vijaya Lakshmi",
-     "borrower_detokenized": "Mr. Ponnambalam Chandra Sheker, Mrs. C S Vijaya Lakshmi",
-     "latitude": 17.504121215443817,
+     "address": "Flat No B-17 4th Floor, Building No 1-B, Radhakrishna Residency, Satara Tal And Dist Aurangabad",
+     "address_partial": "Flat No B-17 4th Floor, Building No 1-B, Radhakrishna Residency, Satara Tal And Dist Aurangabad",
+     "address_phonetic": "Flat No B-17 4th Floor, Building No 1-B, Radhakrishna Residency, Satara Tal And Dist Aurangabad",
+     "prop_id": "5605",
+     "borrower": "Kalpana Madhukar Salunkhe",
+     "borrower_phonetic": "Kalpana Madhukar Salunkhe",
+     "borrower_detokenized": "Kalpana Madhukar Salunkhe",
+     "latitude": 19.87022,
      "priority": "P2",
      "trending": 0,
-     "longitude": 78.50835026670539,
-     "categories": "Residential House/Building",
-     "categories_phonetic": "Residential House/Building",
-     "created_at": "2025-09-13T04:24:19Z",
-     "created_by": "1428",
-     "updated_at": "2026-11-17T12:16:31Z",
+     "longitude": 75.32019,
+     "categories": "Residential Flat",
+     "categories_phonetic": "Residential Flat",
+     "created_at": "2023-10-19T12:05:59Z",
+     "updated_at": "2026-12-01T15:17:06Z",
      "modified_by": "1428",
-     "property_tags": "Residential Plot in Bharathi Nagar Colony, Alwal, Malkajrigi Mandal, Alwal Ghmc, Ranga Reddy",
-     "reserve_price": 10750000,
-     "property_image": "https://hecta.blob.core.windows.net/hecta-website/property/63373/1794457890840_House-AI.png",
+     "property_tags": "Affordable housing in Satara|Affordable Residential Flat in Maharashtra|Affordable Residential Flat in Satara|Auction Residential Flat in Maharashtra|Auction Residential Flat in Satara|Prime location homes in Satara|Property listings in Satara|Real estate Satara|Residential Flat for sale in Satara|Residential Flat in Maharashtra|Residential Flat in Satara|Residential property in Satara|Residential Residential Flat in Maharashtra|Residential Residential Flat in Satara",
+     "reserve_price": 895482,
+     "property_image": "https://hecta.blob.core.windows.net/hecta-website/property/5605/Residential_propid_52890_BARBSARAUR122_394533.jpg",
      "application_date": "2026-12-15T00:00:00Z",
-     "possession_status": "Symbolic Possession",
-     "property_location": "17.504121215443817,78.50835026670539",
-     "id": "139797",
-     "_version_": 1882623627849891800,
+     "possession_status": "Physical Possession",
+     "property_location": "19.87022,75.32019",
+     "id": "117235",
+     "_version_": 1884068092446769200,
      "score": 2
     }
    }
@@ -123,10 +125,6 @@
  },
  {
   "url": "https://maps.googleapis.com/maps/api/mapsjs/gen_204?csp_test=true",
-  "lists": []
- },
- {
-  "url": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261208&st=env&sjk=7069877126291328",
   "lists": []
  }
 ]
