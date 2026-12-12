@@ -49,10 +49,10 @@
     "sample": {
      "id": 1255,
      "createdAt": "2026-12-12T05:33:15.000Z",
-     "updatedAt": "2026-12-12T05:33:17.000Z",
+     "updatedAt": "2026-12-12T06:13:48.000Z",
      "deletedAt": null,
      "createdBy": null,
-     "updatedBy": null,
+     "updatedBy": 4129,
      "deletedBy": null,
      "name": "Independent House",
      "zohoId": 1078,
@@ -60,12 +60,12 @@
      "location": "New Post Office Road",
      "address": "New Post Office Road, Chikkballapur, 562101",
      "city": "Chikkballapur",
-     "state": "NA",
+     "state": "Karnataka",
      "lat": "13.43286300",
      "long": "77.73041700",
      "configuration": null,
      "facing": null,
-     "marketValue": null,
+     "marketValue": "0.00",
      "googleMapsLinks": null,
      "map": "https://maps.app.goo.gl/1YvfebCbKj6Fgsts5",
      "emdPrice": "3800000.00",
@@ -92,7 +92,7 @@
       "Jeevan Hospital",
       "Railway Station"
      ],
-     "isActive": 1
+     "isActive": 0
     }
    }
   ]
