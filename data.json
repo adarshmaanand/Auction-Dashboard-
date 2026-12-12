@@ -1,24 +1,4 @@
 {
- "updated_at": "2026-12-11 09:04 UTC",
- "items": [
-  {
-   "id": "07d4bf3148ce",
-   "source": "Hecta Bangalore page",
-   "name": "3BHK Residential Flat in Kushi Apartment, Puttenahalli, Bengaluru",
-   "title": "Apartment",
-   "type": "Apartment",
-   "area": "Bengaluru",
-   "address": "Flat No. GF-1, Ground Floor, Kushi Apartment, Puttenahalli, Uttarahalli Hobli, Bengaluru",
-   "lat": 12.877985418901924,
-   "lng": 77.59549436025692,
-   "sqft": null,
-   "age_years": null,
-   "khata": null,
-   "reserve_price": 9800000,
-   "market_value": null,
-   "auction_date": "2026-12-17",
-   "url": "https://hecta.co/property/residential-flat-in-kushi-apartment-puttenahalli-2/",
-   "listed_on": "2026-12-11"
-  }
- ]
+ "updated_at": "2026-12-12 05:35 UTC",
+ "items": []
 }
