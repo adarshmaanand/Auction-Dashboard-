@@ -1,4 +1,24 @@
 {
- "updated_at": "2026-12-12 21:53 UTC",
- "items": []
+ "updated_at": "2026-12-13 12:41 UTC",
+ "items": [
+  {
+   "id": "3770fb1baed5",
+   "source": "Hecta Bangalore page",
+   "name": "3BHK Flat in Roshan Platinum Apartment, Arakere, Begur, Bengaluru",
+   "title": "Apartment",
+   "type": "Apartment",
+   "area": "Bengaluru",
+   "address": "Flat No. 103, 1st Floor, Roshan Platinum Apartment, Arakere, Begur, Bengaluru",
+   "lat": 12.884060911145076,
+   "lng": 77.60516068168448,
+   "sqft": null,
+   "age_years": null,
+   "khata": null,
+   "reserve_price": 10600000,
+   "market_value": null,
+   "auction_date": "2026-12-19",
+   "url": "https://hecta.co/property/3bhk-flat-in-roshan-platinum-apartment-arakere-begur-bengaluru/",
+   "listed_on": "2026-12-13"
+  }
+ ]
 }
