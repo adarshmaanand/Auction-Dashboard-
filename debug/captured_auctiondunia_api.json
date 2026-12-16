@@ -49,23 +49,23 @@
     "sample": {
      "id": 1262,
      "createdAt": "2026-12-15T09:35:02.000Z",
-     "updatedAt": "2026-12-15T09:36:05.000Z",
+     "updatedAt": "2026-12-16T05:18:14.000Z",
      "deletedAt": null,
      "createdBy": null,
-     "updatedBy": null,
+     "updatedBy": 4129,
      "deletedBy": null,
      "name": "Independent House",
      "zohoId": 1084,
      "description": "Facing: East. Possession: Symbolic. OC Received: No",
-     "location": "Kamaluru,Tubagere Hobli",
+     "location": "Kamaluru",
      "address": "Kamaluru,Tubagere Hobli, Doddaballapura",
      "city": "Doddaballapura",
-     "state": "NA",
+     "state": "Karnataka",
      "lat": "13.35904600",
      "long": "77.48967000",
      "configuration": null,
      "facing": null,
-     "marketValue": null,
+     "marketValue": "0.00",
      "googleMapsLinks": null,
      "map": "https://maps.app.goo.gl/ZcdYnmFzd233XZd4A",
      "emdPrice": "2531000.00",
@@ -87,7 +87,7 @@
      "imageUrl": null,
      "amenities": [],
      "nearbyFacilities": [],
-     "isActive": 1
+     "isActive": 0
     }
    }
   ]
