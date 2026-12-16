@@ -1,6 +1,132 @@
 [
  {
-  "url": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261214&st=env&sjk=8191794675204718",
+  "url": "https://api.hecta.co/api/website-paths",
+  "lists": [
+   {
+    "count": 3385,
+    "keys": [
+     "id",
+     "path",
+     "seo_description",
+     "seo_keywords",
+     "seo_title",
+     "seo_image",
+     "filters",
+     "status",
+     "created_at",
+     "updated_at"
+    ],
+    "sample": {
+     "id": 3020,
+     "path": "nagpur",
+     "seo_description": "Browse Nagpur bank auction properties. Buy affordable residential flats, villas, and commercial real estate through verified bank auction sale listings.",
+     "seo_keywords": "buy auction properties Nagpur, bank auction Nagpur, Nagpur property sale, residential auction Nagpur, Nagpur real estate auctions",
+     "seo_title": "Nagpur Bank Auction Properties for Sale – Buy Residential & Commercial",
+     "seo_image": "",
+     "filters": "query=nagpur",
+     "status": 1,
+     "created_at": "2026-08-07T12:14:09.000Z",
+     "updated_at": null
+    }
+   }
+  ]
+ },
+ {
+  "url": "https://api.hecta.co/api/propertyList1?sortBy=closing_soon&type=published",
+  "lists": [
+   {
+    "count": 150,
+    "keys": [
+     "uid",
+     "bank",
+     "city",
+     "city_phonetic",
+     "date",
+     "slug",
+     "type",
+     "stage",
+     "state",
+     "state_phonetic",
+     "title",
+     "title_partial",
+     "status",
+     "address",
+     "address_partial",
+     "address_phonetic",
+     "prop_id",
+     "borrower",
+     "borrower_phonetic",
+     "borrower_detokenized",
+     "latitude",
+     "priority",
+     "trending",
+     "longitude",
+     "categories",
+     "categories_phonetic",
+     "created_at",
+     "created_by",
+     "updated_at",
+     "modified_by",
+     "property_tags",
+     "reserve_price",
+     "property_image",
+     "application_date",
+     "possession_status",
+     "property_location",
+     "id",
+     "_version_",
+     "score"
+    ],
+    "sample": {
+     "uid": "P56168",
+     "bank": "State Bank of India",
+     "city": "Nawanshahr",
+     "city_phonetic": "Nawanshahr",
+     "date": "2026-12-22T16:00:00Z",
+     "slug": "residential-plot-in-kulam-nawanshahr",
+     "type": "Prop",
+     "stage": 1,
+     "state": "Punjab",
+     "state_phonetic": "Punjab",
+     "title": "Residential Plot in Kulam, Nawanshahr",
+     "title_partial": "Residential Plot in Kulam, Nawanshahr",
+     "status": 1,
+     "address": "Plot No 25//6/1(0-7), 26//9(6-2), 26//10(7-10), Kulam, Nawanshahr",
+     "address_partial": "Plot No 25//6/1(0-7), 26//9(6-2), 26//10(7-10), Kulam, Nawanshahr",
+     "address_phonetic": "Plot No 25//6/1(0-7), 26//9(6-2), 26//10(7-10), Kulam, Nawanshahr",
+     "prop_id": "56168",
+     "borrower": "M/s GM Agro",
+     "borrower_phonetic": "M/s GM Agro",
+     "borrower_detokenized": "M/s GM Agro",
+     "latitude": 31.133370932951813,
+     "priority": "P3",
+     "trending": 0,
+     "longitude": 76.1377454728633,
+     "categories": "Residential Plot",
+     "categories_phonetic": "Residential Plot",
+     "created_at": "2025-08-28T07:12:06Z",
+     "created_by": "1428",
+     "updated_at": "2026-12-03T19:21:53Z",
+     "modified_by": "1428",
+     "property_tags": "Residential Plot in Kulam, Nawanshahr",
+     "reserve_price": 6247000,
+     "property_image": "https://hecta.blob.core.windows.net/hecta-website/property/56168/Commercial_propid_247114_SBIN200251148974_366515.jpg",
+     "application_date": "2026-12-22T00:00:00Z",
+     "possession_status": "Symbolic Possession",
+     "property_location": "31.133370932951813,76.1377454728633",
+     "id": "133955",
+     "_version_": 1884068146171609000,
+     "score": 2
+    }
+   }
+  ]
+ },
+ {
+  "url": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261216&st=env&sjk=466058557615828",
+  "lists": []
+ },
+ {
+  "url": "https://maps.googleapis.com/maps/api/mapsjs/gen_204?csp_test=true",
   "lists": []
  }
 ]
