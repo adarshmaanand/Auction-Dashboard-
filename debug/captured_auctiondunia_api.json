@@ -49,10 +49,10 @@
     "sample": {
      "id": 1268,
      "createdAt": "2026-12-16T14:22:37.000Z",
-     "updatedAt": "2026-12-16T14:24:18.000Z",
+     "updatedAt": "2026-12-17T05:07:54.000Z",
      "deletedAt": null,
      "createdBy": null,
-     "updatedBy": null,
+     "updatedBy": 4129,
      "deletedBy": null,
      "name": "Independent House",
      "zohoId": 1088,
@@ -65,7 +65,7 @@
      "long": "77.62512000",
      "configuration": null,
      "facing": null,
-     "marketValue": null,
+     "marketValue": "0.00",
      "googleMapsLinks": null,
      "map": "https://maps.app.goo.gl/mvUB26Z5x8gj1kBP6",
      "emdPrice": "11000000.00",
@@ -93,7 +93,7 @@
       "Royal Meenakshi Mall",
       "Metro Station"
      ],
-     "isActive": 1
+     "isActive": 0
     }
    }
   ]
