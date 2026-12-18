@@ -32,6 +32,10 @@
   ]
  },
  {
+  "url": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261217&st=env&sjk=3840538795379840",
+  "lists": []
+ },
+ {
   "url": "https://api.hecta.co/api/propertyList1?sortBy=closing_soon&type=published",
   "lists": [
    {
@@ -68,6 +72,7 @@
      "created_by",
      "updated_at",
      "modified_by",
+     "property_tags",
      "reserve_price",
      "property_image",
      "application_date",
@@ -78,44 +83,45 @@
      "score"
     ],
     "sample": {
-     "uid": "P19784",
-     "bank": "Bank of Baroda",
-     "city": "Rajkot",
-     "city_phonetic": "Rajkot",
-     "date": "2026-12-23T14:00:00Z",
-     "slug": "residential-flat-in-ashiyana-complex-mangala-road-rajkot",
+     "uid": "P47202",
+     "bank": "HDFC Bank Limited",
+     "city": "Vadodara",
+     "city_phonetic": "Vadodara",
+     "date": "2026-12-26T00:00:00Z",
+     "slug": "office-space-in-urban-two-vasant-vihar-vadodara",
      "type": "Prop",
      "stage": 1,
      "state": "Gujarat",
      "state_phonetic": "Gujarat",
-     "title": "1BHK Residential Flat in Ashiyana Complex, Mangala Road, Rajkot",
-     "title_partial": "1BHK Residential Flat in Ashiyana Complex, Mangala Road, Rajkot",
+     "title": "Office Space in Urban Two, Vasant Vihar, Vadodara",
+     "title_partial": "Office Space in Urban Two, Vasant Vihar, Vadodara",
      "status": 1,
-     "address": "Flat No. 3, 1st Floor, Ashiyana Complex, City Survey Ward No. 6, Mangala Road,Rajkot",
-     "address_partial": "Flat No. 3, 1st Floor, Ashiyana Complex, City Survey Ward No. 6, Mangala Road,Rajkot",
-     "address_phonetic": "Flat No. 3, 1st Floor, Ashiyana Complex, City Survey Ward No. 6, Mangala Road,Rajkot",
-     "prop_id": "19784",
-     "borrower": "M/s U-Turn",
-     "borrower_phonetic": "M/s U-Turn",
-     "borrower_detokenized": "M/s U-Turn",
-     "latitude": 22.2880172,
-     "priority": "P2",
-     "surveyor": "Devmurari  Vishal ",
+     "address": "Unit-3, 4, 5, Floor-1, Urban Two, Vasant Vihar, Vadodara",
+     "address_partial": "Unit-3, 4, 5, Floor-1, Urban Two, Vasant Vihar, Vadodara",
+     "address_phonetic": "Unit-3, 4, 5, Floor-1, Urban Two, Vasant Vihar, Vadodara",
+     "prop_id": "47202",
+     "borrower": "Mr Hathi Arpit Malvik",
+     "borrower_phonetic": "Mr Hathi Arpit Malvik",
+     "borrower_detokenized": "Mr Hathi Arpit Malvik",
+     "latitude": 22.2987995,
+     "priority": "P1",
+     "surveyor": "Mitesh Mahinda Amarbhai",
      "trending": 0,
-     "longitude": 70.7968146,
-     "categories": "Residential Flat",
-     "categories_phonetic": "Residential Flat",
-     "created_at": "2024-10-16T18:46:22Z",
-     "created_by": "1672",
-     "updated_at": "2026-11-29T09:41:45Z",
-     "modified_by": "1428",
-     "reserve_price": 880000,
-     "property_image": "https://hecta.blob.core.windows.net/hecta-website/property/19784/IMG_20260221_151856.jpg",
-     "application_date": "2026-12-23T00:00:00Z",
+     "longitude": 73.1283537,
+     "categories": "Commercial Office Space",
+     "categories_phonetic": "Commercial Office Space",
+     "created_at": "2025-07-31T06:10:51Z",
+     "created_by": "1428",
+     "updated_at": "2026-11-25T11:16:28Z",
+     "modified_by": "17410",
+     "property_tags": "Residential Flat in Urban Two, Opp Akshar Avillion, Nr Priya Talkies, Vadodara",
+     "reserve_price": 17500000,
+     "property_image": "https://hecta.blob.core.windows.net/hecta-website/property/47202/1754030039301_Screenshot 2025-08-01 120302.png",
+     "application_date": "2026-12-24T00:00:00Z",
      "possession_status": "Physical",
-     "property_location": "22.2880172,70.7968146",
-     "id": "46340",
-     "_version_": 1884068112531193900,
+     "property_location": "22.2987995,73.1283537",
+     "id": "129551",
+     "_version_": 1884068138448846800,
      "score": 2
     }
    }
@@ -123,10 +129,6 @@
  },
  {
   "url": "https://maps.googleapis.com/maps/api/mapsjs/gen_204?csp_test=true",
-  "lists": []
- },
- {
-  "url": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261217&st=env&sjk=8697499442434780",
   "lists": []
  }
 ]
