@@ -49,15 +49,15 @@
     "sample": {
      "id": 1279,
      "createdAt": "2026-12-18T11:50:50.000Z",
-     "updatedAt": "2026-12-18T11:52:37.000Z",
+     "updatedAt": "2026-12-19T04:24:03.000Z",
      "deletedAt": null,
      "createdBy": null,
-     "updatedBy": null,
+     "updatedBy": 4129,
      "deletedBy": null,
      "name": "Mvs Orchids",
      "zohoId": 1094,
      "description": "Configuration: 2BHK. Facing: North facing. Possession: Physical. OC Received: No",
-     "location": "Kaval Hosahalli Village,Anekal",
+     "location": "Kaval Hosahalli Village",
      "address": "Kaval Hosahalli Village,Anekal, Bengaluru",
      "city": "Bengaluru",
      "state": "Karnataka",
@@ -65,7 +65,7 @@
      "long": "77.70356600",
      "configuration": null,
      "facing": null,
-     "marketValue": null,
+     "marketValue": "5000000.00",
      "googleMapsLinks": null,
      "map": "https://maps.app.goo.gl/HU4558by3pTKsycN9",
      "emdPrice": "2873450.00",
@@ -83,20 +83,12 @@
      "bank": "GIC Housing Finance Ltd",
      "possessionStatus": "Physical",
      "status": "active",
-     "images": [],
+     "images": [
+      "/uploads/properties/property-1797654243118-116299734.webp"
+     ],
      "imageUrl": null,
-     "amenities": [
-      "Car Parking",
-      "Lift",
-      "CCTV",
-      "Security"
-     ],
-     "nearbyFacilities": [
-      "National Public School",
-      "Akshara college",
-      "Ganga Speciality Hospital",
-      "Railway Station"
-     ],
+     "amenities": "Car Parking, Lift, CCTV, Security",
+     "nearbyFacilities": "National Public School, Akshara college, Ganga Speciality Hospital, Railway Station",
      "isActive": 1
     }
    }
