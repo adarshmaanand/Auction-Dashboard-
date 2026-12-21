@@ -32,10 +32,6 @@
   ]
  },
  {
-  "url": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261217&st=env&sjk=8979866890621827",
-  "lists": []
- },
- {
   "url": "https://api.hecta.co/api/propertyList1?sortBy=closing_soon&type=published",
   "lists": [
    {
@@ -82,44 +78,44 @@
      "score"
     ],
     "sample": {
-     "uid": "P27814",
-     "bank": "HDFC Bank",
-     "city": "Thrissur",
-     "city_phonetic": "Thrissur",
+     "uid": "P197157",
+     "bank": "HDFC Bank Limited",
+     "city": "Surat",
+     "city_phonetic": "Surat",
      "date": "2026-12-28T00:00:00Z",
-     "slug": "residential-plot-in-manavalasserry-mukundapuram-thrissur",
+     "slug": "residential-flat-in-hetvi-avenue-dindoli-1",
      "type": "Prop",
      "stage": 1,
-     "state": "Kerala",
-     "state_phonetic": "Kerala",
-     "title": "Residential Plot in Manavalasserry, Mukundapuram, Thrissur",
-     "title_partial": "Residential Plot in Manavalasserry, Mukundapuram, Thrissur",
+     "state": "Gujarat",
+     "state_phonetic": "Gujarat",
+     "title": "Residential Flat in Hetvi Avenue, Dindoli, Surat",
+     "title_partial": "Residential Flat in Hetvi Avenue, Dindoli, Surat",
      "status": 1,
-     "address": "Sy No. 704/4, Manavalasserry, Mukundapuram, Thrissur",
-     "address_partial": "Sy No. 704/4, Manavalasserry, Mukundapuram, Thrissur",
-     "address_phonetic": "Sy No. 704/4, Manavalasserry, Mukundapuram, Thrissur",
-     "prop_id": "27814",
-     "borrower": "Mr Mani Saravanan",
-     "borrower_phonetic": "Mr Mani Saravanan",
-     "borrower_detokenized": "Mr Mani Saravanan",
-     "latitude": 10.3598247,
+     "address": "Flat No. C/202, 2nd Floor, Building No. C, Hetvi Avenue, Dindoli, Surat",
+     "address_partial": "Flat No. C/202, 2nd Floor, Building No. C, Hetvi Avenue, Dindoli, Surat",
+     "address_phonetic": "Flat No. C/202, 2nd Floor, Building No. C, Hetvi Avenue, Dindoli, Surat",
+     "prop_id": "197157",
+     "borrower": "Rana Mukesh",
+     "borrower_phonetic": "Rana Mukesh",
+     "borrower_detokenized": "Rana Mukesh",
+     "latitude": 21.154866037664156,
      "priority": "P1",
      "trending": 0,
-     "longitude": 76.1754757,
-     "categories": "Residential Plot",
-     "categories_phonetic": "Residential Plot",
-     "created_at": "2025-04-05T15:33:35Z",
-     "created_by": "1411",
-     "updated_at": "2026-11-25T19:17:36Z",
-     "modified_by": "1428",
-     "property_tags": "Mr Mani Saravanan",
-     "reserve_price": 10368000,
-     "property_image": "https://hecta.blob.core.windows.net/hecta-website/2024/11/media/1731674068_975fb743e5dd31cd.jpg",
-     "application_date": "2026-12-26T00:00:00Z",
-     "possession_status": "N/A",
-     "property_location": "10.3598247,76.1754757",
-     "id": "27585",
-     "_version_": 1884068124186116000,
+     "longitude": 72.85959839137654,
+     "categories": "Residential Flat",
+     "categories_phonetic": "Residential Flat",
+     "created_at": "2026-11-25T14:47:51Z",
+     "created_by": "1428",
+     "updated_at": "2026-11-27T16:28:41Z",
+     "modified_by": "20461",
+     "property_tags": "Residential Flat in Hetvi Avenue, Dindoli, Surat",
+     "reserve_price": 1200000,
+     "property_image": "https://hecta.blob.core.windows.net/hecta-website/property/197157/contextual_image_197157.png",
+     "application_date": "2026-12-27T00:00:00Z",
+     "possession_status": "Physical",
+     "property_location": "21.154866037664156,72.85959839137654",
+     "id": "1795598429002",
+     "_version_": 1883098864936812500,
      "score": 2
     }
    }
@@ -127,6 +123,10 @@
  },
  {
   "url": "https://maps.googleapis.com/maps/api/mapsjs/gen_204?csp_test=true",
+  "lists": []
+ },
+ {
+  "url": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261217&st=env&sjk=7700461778837792",
   "lists": []
  }
 ]

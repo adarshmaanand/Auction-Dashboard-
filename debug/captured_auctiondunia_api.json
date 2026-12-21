@@ -49,7 +49,7 @@
     "sample": {
      "id": 1282,
      "createdAt": "2026-12-19T10:04:49.000Z",
-     "updatedAt": "2026-12-19T11:09:15.000Z",
+     "updatedAt": "2026-12-21T04:43:32.000Z",
      "deletedAt": null,
      "createdBy": null,
      "updatedBy": 4129,
@@ -57,7 +57,7 @@
      "name": "ROHINI",
      "zohoId": 1095,
      "description": "Facing: West. Possession: Symbolic. OC Received: No",
-     "location": "Syndicate Bank Colony Main Rd",
+     "location": "Syndicate Bank Colony Main Rd, Vijayanagar",
      "address": "Syndicate Bank Colony Main Rd, Vijayanagar, Bengaluru, 560023",
      "city": "Bengaluru",
      "state": "Karnataka",
@@ -80,7 +80,7 @@
      "bidIncrement": "388750.00",
      "auctionStart": "2026-12-23T00:00:00.000Z",
      "auctionEnd": "2026-12-23T00:00:00.000Z",
-     "bank": "Karur Vysya Bank Ltd.",
+     "bank": "Karur Vysya Bank Ltd",
      "possessionStatus": "Symbolic",
      "status": "active",
      "images": [],
@@ -98,7 +98,7 @@
       "GT World Mall",
       "Metro Station"
      ],
-     "isActive": 0
+     "isActive": 1
     }
    }
   ]
