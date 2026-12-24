@@ -32,6 +32,10 @@
   ]
  },
  {
+  "url": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261217&st=env&sjk=2242532749708914",
+  "lists": []
+ },
+ {
   "url": "https://api.hecta.co/api/propertyList1?sortBy=closing_soon&type=published",
   "lists": [
    {
@@ -78,44 +82,44 @@
      "score"
     ],
     "sample": {
-     "uid": "P47914",
-     "bank": "Canara Bank",
-     "city": "Chennai",
-     "city_phonetic": "Chennai",
-     "date": "2026-12-29T06:30:00Z",
-     "slug": "industrial-shed-in-sattur-chatrapatti",
+     "uid": "P20844",
+     "bank": "UGRO Capital",
+     "city": "Pune",
+     "city_phonetic": "Pune",
+     "date": "2026-12-31T00:00:00Z",
+     "slug": "commercial-shop-in-sainik-residency-bopkhel-pune",
      "type": "Prop",
      "stage": 1,
-     "state": "Tamil Nadu",
-     "state_phonetic": "Tamil Nadu",
-     "title": "Industrial Shed in Sattur, Chatrapatti",
-     "title_partial": "Industrial Shed in Sattur, Chatrapatti",
+     "state": "Maharashtra",
+     "state_phonetic": "Maharashtra",
+     "title": "Commercial Shop in Sainik Residency, Bopkhel, Pune",
+     "title_partial": "Commercial Shop in Sainik Residency, Bopkhel, Pune",
      "status": 1,
-     "address": "Kundalakuthur, Sattur Panchayat Union, Survey Nos. 195/4a & 195/4e",
-     "address_partial": "Kundalakuthur, Sattur Panchayat Union, Survey Nos. 195/4a & 195/4e",
-     "address_phonetic": "Kundalakuthur, Sattur Panchayat Union, Survey Nos. 195/4a & 195/4e",
-     "prop_id": "47914",
-     "borrower": "LALITHKUMAR PONRAM",
-     "borrower_phonetic": "LALITHKUMAR PONRAM",
-     "borrower_detokenized": "LALITHKUMAR PONRAM",
-     "latitude": 9.394707,
-     "priority": "P2",
+     "address": "Shop No 1, Ground Floor, Sainik Residency, Bopkhel, Pune",
+     "address_partial": "Shop No 1, Ground Floor, Sainik Residency, Bopkhel, Pune",
+     "address_phonetic": "Shop No 1, Ground Floor, Sainik Residency, Bopkhel, Pune",
+     "prop_id": "20844",
+     "borrower": "Smile Rchitect Dental Clinic",
+     "borrower_phonetic": "Smile Rchitect Dental Clinic",
+     "borrower_detokenized": "Smile Rchitect Dental Clinic",
+     "latitude": 18.590967780945,
+     "priority": "P1",
      "trending": 0,
-     "longitude": 77.98802,
-     "categories": "Industrial Plant/Factory/Shed",
-     "categories_phonetic": "Industrial Plant/Factory/Shed",
-     "created_at": "2025-07-31T19:56:04Z",
-     "created_by": "1428",
-     "updated_at": "2026-12-06T18:12:41Z",
-     "modified_by": "1428",
-     "property_tags": "Industrial Shed in Sattur, Chatrapatti",
-     "reserve_price": 1800000,
-     "property_image": "https://hecta.blob.core.windows.net/hecta-website/property/47914/Industrial_propid_250672_CNRB104074441_389737.jpg",
-     "application_date": "2026-12-29T00:00:00Z",
-     "possession_status": "Symbolic Possession",
-     "property_location": "9.394707,77.98802",
-     "id": "130140",
-     "_version_": 1884068139460722700,
+     "longitude": 73.863208137424,
+     "categories": "Commercial Shop/Retail Space",
+     "categories_phonetic": "Commercial Shop/Retail Space",
+     "created_at": "2024-11-12T18:49:49Z",
+     "created_by": "1411",
+     "updated_at": "2026-11-30T10:37:38Z",
+     "modified_by": "17410",
+     "property_tags": "Smile Rchitect Dental Clinic",
+     "reserve_price": 3585600,
+     "property_image": "https://hecta.blob.core.windows.net/hecta-website/2024/11/media/1731404303_67e348534660e9e4.png",
+     "application_date": "2026-12-30T00:00:00Z",
+     "possession_status": "Physical",
+     "property_location": "18.590967780945,73.863208137424",
+     "id": "85208",
+     "_version_": 1884068114311676000,
      "score": 2
     }
    }
@@ -123,10 +127,6 @@
  },
  {
   "url": "https://maps.googleapis.com/maps/api/mapsjs/gen_204?csp_test=true",
-  "lists": []
- },
- {
-  "url": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261217&st=env&sjk=6787152439934632",
   "lists": []
  }
 ]
