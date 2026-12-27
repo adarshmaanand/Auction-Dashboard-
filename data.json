@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-26 21:38 UTC",
+ "updated_at": "2026-12-27 05:05 UTC",
  "items": [
   {
    "id": "4ed301d3a374",
@@ -206,25 +206,6 @@
    "emd": null,
    "possession": null,
    "price_note": null,
-   "listed_on": "2026-12-26"
-  },
-  {
-   "id": "2d4e5791a90a",
-   "source": "Hecta Bangalore page",
-   "name": "Independent House in Swagath Layout, Chikkabettahalli, Yelahanka, Bengaluru",
-   "title": "Villa",
-   "type": "Villa",
-   "area": "Yelahanka",
-   "address": "House No. 34, Swagath Layout, Chikkabettahalli, Yelahanka, Bengaluru",
-   "lat": 13.1154662,
-   "lng": 77.6069977,
-   "sqft": null,
-   "age_years": null,
-   "khata": null,
-   "reserve_price": 15200000,
-   "market_value": null,
-   "auction_date": "2027-01-01",
-   "url": "https://hecta.co/property/independent-house-in-swagath-layout-chikkabettahalli-yelahanka-bengaluru/",
    "listed_on": "2026-12-26"
   },
   {
