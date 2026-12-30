@@ -555,7 +555,7 @@
     "sample": {
      "id": 856,
      "createdAt": "2026-07-27T08:01:17.000Z",
-     "updatedAt": "2026-12-28T06:57:38.000Z",
+     "updatedAt": "2026-12-30T05:05:31.000Z",
      "deletedAt": null,
      "createdBy": null,
      "updatedBy": 4129,
@@ -563,7 +563,7 @@
      "name": "BM Harvest",
      "zohoId": 772,
      "description": "**Key Property Details:**\n- Property Name: BM Harvest\n- Property Type: Apartment\n- Location: Sompura Village, Sarjapura, Bengaluru, Karnataka\n- Size: 1757 sq ft\n- Configuration: 2BHK\n- Bathrooms: 0\n- Built Year: 2012\n- Possession Status: Physical\n- Starting Bid: ₹4776000.00\n- EMD Price: ₹477600.00\n- Auction Date: 15/12/2026\n- EMD Deadline: 15/12/2026\n- Auction Status: Upcoming\n- Amenities: Lift, CCTV, Security, Gym, Party Hall\n\n**About the Location:**\n- Located in Sompura Village, part of the developing Sarjapura area in Bengaluru.\n- Well-connected to major IT hubs and tech parks, facilitating easy commuting for professionals.\n- Nearby educational institutions include Oakridge International School and International School of Management Excellence.\n- Essential amenities such as D Mart for shopping and Town Hospital for healthcare are in close proximity.\n- The area features a mix of residential and commercial developments, enhancing community living.\n- Title, dues, possession, and auction terms should be checked before paying the EMD.",
-     "location": "Sompura Village,Sarjapura",
+     "location": "Sompura Village",
      "address": "Sompura Village,Sarjapura, Bengaluru, 562125",
      "city": "Bengaluru",
      "state": "Karnataka",
@@ -606,7 +606,7 @@
       "– D Mart",
       "– Town Hospital"
      ],
-     "isActive": 1
+     "isActive": 0
     }
    }
   ]
