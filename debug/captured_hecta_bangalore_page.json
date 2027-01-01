@@ -32,6 +32,10 @@
   ]
  },
  {
+  "url": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261217&st=env&sjk=4680367469481615",
+  "lists": []
+ },
+ {
   "url": "https://api.hecta.co/api/propertyList1?sortBy=closing_soon&type=published",
   "lists": [
    {
@@ -58,6 +62,7 @@
      "borrower_phonetic",
      "borrower_detokenized",
      "latitude",
+     "priority",
      "trending",
      "longitude",
      "categories",
@@ -77,43 +82,44 @@
      "score"
     ],
     "sample": {
-     "uid": "P49199",
-     "bank": "Debts Recovery Tribunal",
-     "city": "Thane",
-     "city_phonetic": "Thane",
-     "date": "2027-01-08T00:00:00Z",
-     "slug": "residential-flat-in-kutir-kesari-chsl-kalyan-thane",
+     "uid": "P148976",
+     "bank": "HDFC Bank Limited",
+     "city": "Navsari",
+     "city_phonetic": "Navsari",
+     "date": "2027-01-08T11:00:00Z",
+     "slug": "residential-flat-in-prabhakunj-flowers-chovishi",
      "type": "Prop",
      "stage": 1,
-     "state": "Maharashtra",
-     "state_phonetic": "Maharashtra",
-     "title": "Residential Flat in Kutir Kesari CHSL, Kalyan, Thane",
-     "title_partial": "Residential Flat in Kutir Kesari CHSL, Kalyan, Thane",
+     "state": "Gujarat",
+     "state_phonetic": "Gujarat",
+     "title": "1BHK Residential Flat in PRABHAKUNJ FLOWERS, Chovishi, Navsari",
+     "title_partial": "1BHK Residential Flat in PRABHAKUNJ FLOWERS, Chovishi, Navsari",
      "status": 1,
-     "address": "Flat No 303, 3rd Floor, Wing-c, Kutir Kesari CHSL, Lal Chowki, Agra Road, Near Silver Residency, Kalyan",
-     "address_partial": "Flat No 303, 3rd Floor, Wing-c, Kutir Kesari CHSL, Lal Chowki, Agra Road, Near Silver Residency, Kalyan",
-     "address_phonetic": "Flat No 303, 3rd Floor, Wing-c, Kutir Kesari CHSL, Lal Chowki, Agra Road, Near Silver Residency, Kalyan",
-     "prop_id": "49199",
-     "borrower": "Ramsharan Swamisharan Pathak",
-     "borrower_phonetic": "Ramsharan Swamisharan Pathak",
-     "borrower_detokenized": "Ramsharan Swamisharan Pathak",
-     "latitude": 19.247273,
+     "address": "Flat No. C/302, 3rd Floor, Wing C, PRABHAKUNJ FLOWERS, Village Chovishi, Navsari",
+     "address_partial": "Flat No. C/302, 3rd Floor, Wing C, PRABHAKUNJ FLOWERS, Village Chovishi, Navsari",
+     "address_phonetic": "Flat No. C/302, 3rd Floor, Wing C, PRABHAKUNJ FLOWERS, Village Chovishi, Navsari",
+     "prop_id": "148976",
+     "borrower": "Mr Rana Mehulkumar Vrujlal, Mrs Rana Pravinaben Vrujlal",
+     "borrower_phonetic": "Mr Rana Mehulkumar Vrujlal, Mrs Rana Pravinaben Vrujlal",
+     "borrower_detokenized": "Mr Rana Mehulkumar Vrujlal, Mrs Rana Pravinaben Vrujlal",
+     "latitude": 20.9536569,
+     "priority": "P1",
      "trending": 0,
-     "longitude": 73.1197221,
+     "longitude": 72.9526763,
      "categories": "Residential Flat",
      "categories_phonetic": "Residential Flat",
-     "created_at": "2025-08-05T14:37:53Z",
+     "created_at": "2026-06-18T13:44:14Z",
      "created_by": "1428",
-     "updated_at": "2026-11-27T16:42:00Z",
+     "updated_at": "2026-12-07T16:33:10Z",
      "modified_by": "1428",
-     "property_tags": "Residential Flat in Kutir Kesari Co-op Hsg Soc Ltd, Lal Chowki, Agra Road, Near Silver Residency, Kalyan",
-     "reserve_price": 2605000,
-     "property_image": "https://hecta.blob.core.windows.net/hecta-website/property/49199/1754459368813_Flat or Apartment.jpg",
-     "application_date": "2027-01-06T00:00:00Z",
-     "possession_status": "Symbolic Possession",
-     "property_location": "19.247273,73.1197221",
-     "id": "130691",
-     "_version_": 1884068140531318800,
+     "property_tags": "Residential Flat in PRABHAKUNJ FLOWERS, Chovishi, Navsari",
+     "reserve_price": 900000,
+     "property_image": "https://hecta.blob.core.windows.net/hecta-website/2025/07/watermark-attachments/1753180030550_Flat.jpg",
+     "application_date": "2027-01-07T00:00:00Z",
+     "possession_status": "Physical",
+     "property_location": "20.9536569,72.9526763",
+     "id": "1781770813013",
+     "_version_": 1884068301926039600,
      "score": 2
     }
    }
@@ -121,10 +127,6 @@
  },
  {
   "url": "https://maps.googleapis.com/maps/api/mapsjs/gen_204?csp_test=true",
-  "lists": []
- },
- {
-  "url": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261217&st=env&sjk=8536580835867052",
   "lists": []
  }
 ]
