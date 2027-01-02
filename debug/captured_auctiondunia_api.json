@@ -1044,7 +1044,7 @@
     "sample": {
      "id": 1166,
      "createdAt": "2026-11-07T10:49:24.000Z",
-     "updatedAt": "2026-12-31T05:39:28.000Z",
+     "updatedAt": "2027-01-02T05:09:26.000Z",
      "deletedAt": null,
      "createdBy": null,
      "updatedBy": 4129,
@@ -1052,7 +1052,7 @@
      "name": "Adarsha Enclave Phase-2",
      "zohoId": 997,
      "description": "",
-     "location": "Sidedahalli,T. Dasarahalli",
+     "location": "Sidedahalli",
      "address": "Sidedahalli,T. Dasarahalli, Bengaluru, 562112",
      "city": "Bengaluru",
      "state": "Karnataka",
